@@ -283,7 +283,6 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
     <p class="err" id="err" aria-live="polite"></p>
     <button class="btn lg tinta"><span data-fr="Confirmer par WhatsApp">Confirmar por WhatsApp</span></button>
   </form>
-  <p class="nota"><span data-fr="Numéro WhatsApp à venir&amp;nbsp;: pour l’instant, WhatsApp s’ouvre pour choisir le contact">Número de WhatsApp pendiente: por ahora se abre WhatsApp para elegir el contacto</span></p>
 </section>
 
 <div class="hueco chico"></div>
@@ -417,8 +416,9 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   const it=[['15:00','Ceremonia','Cérémonie','anillos'],['19:00','Recepción','Réception','copas'],['21:00','Cena','Dîner','cubiertos'],['22:30','Baile y fiesta','Soirée dansante','baile']];
   const pintaIt=()=>$('itin').innerHTML=it.map(([h,es,fr,k],n)=>[h,FR()?fr:es,k]).map(([h,t,k],n)=>`<li><b>${h}</b><img class="mini${k==='baile'?' grande':''}" src="st_${k}_die.webp" alt="" style="--g:${n%2?7:-7}deg"><span>${t}</span></li>`).join('');
   // Confirmación de asistencia → WhatsApp
-  const tel=''; // número de los novios con lada, ej. 5214421234567 (se usa en ambos botones)
-  const ponWa2=()=>$('wa2').href=`https://wa.me/${tel}?text=${encodeURIComponent(FR()?'Bonjour Gabriela et Baptiste, j’ai une question sur le mariage :':'Hola Gabriela y Baptiste, tengo una duda sobre la boda:')}`;
+  const telES='524421341703',telFR=''; // WhatsApp para confirmaciones: español → Gaby (+52 442 134 1703); francés → pendiente (mientras, también Gaby)
+  const tel=()=>FR()&&telFR?telFR:telES;
+  const ponWa2=()=>$('wa2').href=`https://wa.me/${tel()}?text=${encodeURIComponent(FR()?'Bonjour Gabriela et Baptiste, j’ai une question sur le mariage :':'Hola Gabriela y Baptiste, tengo una duda sobre la boda:')}`;
   pintaIt();ponWa2();addEventListener('idioma',()=>{pintaIt();ponWa2();$('err').textContent='';$('avisoclip').textContent=''});
   const asiste=()=>$('si').checked;
   const pers=()=>{$('lblpers').style.display=asiste()?'':'none'};
@@ -429,7 +429,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
     let t=FR()?(asiste()?`Bonjour, c’est ${n}. Je confirme ma présence au mariage de Gabriela et Baptiste : ${p} ${p>1?'personnes':'personne'}.`:`Bonjour, c’est ${n}. Malheureusement, je ne pourrai pas assister au mariage de Gabriela et Baptiste.`)
       :(asiste()?`Hola, soy ${n}. Confirmo mi asistencia a la boda de Gabriela y Baptiste: ${p} ${p>1?'personas':'persona'}.`:`Hola, soy ${n}. Lamentablemente no podré asistir a la boda de Gabriela y Baptiste.`);
     if(m)t+=FR()?`\n\nMessage : ${m}`:`\n\nMensaje: ${m}`;
-    const a=document.createElement('a');a.href=`https://wa.me/${tel}?text=${encodeURIComponent(t)}`;a.target='_blank';a.rel='noopener';a.click()});
+    const a=document.createElement('a');a.href=`https://wa.me/${tel()}?text=${encodeURIComponent(t)}`;a.target='_blank';a.rel='noopener';a.click()});
   // Fotos de invitados en formato polaroid (vista previa local)
   $('fotos').addEventListener('change',e=>{const box=$('polas');
     for(const f of e.target.files){if(!f.type.startsWith('image/'))continue;
