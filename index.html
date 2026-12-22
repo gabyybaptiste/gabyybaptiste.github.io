@@ -461,7 +461,8 @@ button.btn[disabled]{opacity:.6;pointer-events:none}
     const a=document.createElement('a');a.href=`https://wa.me/${tel()}?text=${encodeURIComponent(t)}`;a.target='_blank';a.rel='noopener';a.click();gracias(true)});
   const gracias=on=>{$('formrsvp').hidden=on;$('rsvpintro').hidden=on;$('gracias').hidden=!on;try{on?localStorage.setItem('gyb-rsvp','1'):localStorage.removeItem('gyb-rsvp')}catch(_){}};
   $('otravez').addEventListener('click',e=>{e.preventDefault();gracias(false);$('nombre').focus()});
-  try{if(localStorage.getItem('gyb-rsvp'))gracias(true)}catch(_){}
+  try{if(new URLSearchParams(location.search).has('prueba')){localStorage.removeItem('gyb-rsvp');localStorage.removeItem('gyb-nombre')} /* ?prueba = empezar de cero, para probar */
+    else if(localStorage.getItem('gyb-rsvp'))gracias(true)}catch(_){}
   // Fotos de invitados en formato polaroid (vista previa local)
   $('fotos').addEventListener('change',e=>{const box=$('polas'),sel=[...e.target.files].filter(f=>f.type.startsWith('image/'));subeVarios(sel,$('estfotos'),true);
     for(const f of sel){
