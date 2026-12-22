@@ -256,6 +256,9 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 #rsvp h2{font-size:calc(var(--w)*.108);white-space:nowrap}
 #cuando{padding-bottom:40px}#rsvp{padding-top:40px}
 #rsvp [hidden]{display:none!important}
+body:not(.api) .con-api,body.api .sin-api{display:none!important}
+.estado{font-size:14px;text-align:center;color:var(--montana-d);min-height:1em;margin:8px 0 0}
+button.btn[disabled]{opacity:.6;pointer-events:none}
 #rsvp .gracias{text-align:center;padding:6px 0 2px;animation:gr .9s ease both}
 #rsvp .gracias .gt{margin:0;font:400 calc(var(--w)*.072) "IM Fell English SC",serif;letter-spacing:.03em;line-height:1.25;color:var(--montana-d)}
 #rsvp .gracias .gt::before{content:"";display:block;width:34px;height:34px;margin:0 auto 10px;background:url(flores/ramo.webp) center/contain no-repeat;opacity:.85}
@@ -277,7 +280,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 <section id="rsvp" class="panel">
   <span class="stk lg top" aria-hidden="true"><img src="st_sobre.webp" alt=""></span>
   <p class="favor"><span data-fr="Merci de">Favor de</span></p><h2><span data-fr="Confirmer votre présence">Confirmar tu asistencia</span></h2>
-  <p class="intro" id="rsvpintro"><span data-fr="Remplissez ces informations&amp;nbsp;: WhatsApp s’ouvrira avec votre message prêt à envoyer.">Llena estos datos y se abrirá WhatsApp con tu mensaje listo para enviar.</span></p>
+  <p class="intro" id="rsvpintro"><span class="sin-api" data-fr="Remplissez ces informations&amp;nbsp;: WhatsApp s’ouvrira avec votre message prêt à envoyer.">Llena estos datos y se abrirá WhatsApp con tu mensaje listo para enviar.</span><span class="con-api" data-fr="Remplissez ces informations et confirmez&amp;nbsp;: votre réponse sera transmise aux mariés.">Llena estos datos y confirma: tu respuesta les llegará a los novios.</span></p>
   <form class="form" id="formrsvp" novalidate>
     <label for="nombre"><span data-fr="Nom ou famille">Nombre o familia</span><input id="nombre" autocomplete="name" placeholder="Ej. Familia López" data-fr-placeholder="Ex. Famille Martin"></label>
     <fieldset class="opc"><legend><span data-fr="Serez-vous des nôtres&amp;nbsp;?">¿Nos acompañas?</span></legend>
@@ -287,10 +290,10 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
     <label for="personas" id="lblpers"><span data-fr="Nombre de personnes">Número de personas</span><select id="personas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
     <label for="mensaje"><span data-fr="Message pour les mariés (facultatif)">Mensaje para los novios (opcional)</span><textarea id="mensaje"></textarea></label>
     <p class="err" id="err" aria-live="polite"></p>
-    <button class="btn lg tinta"><span data-fr="Confirmer par WhatsApp">Confirmar por WhatsApp</span></button>
+    <button class="btn lg tinta"><span class="sin-api" data-fr="Confirmer par WhatsApp">Confirmar por WhatsApp</span><span class="con-api" data-fr="Confirmer ma présence">Confirmar asistencia</span></button>
   </form>
   <div class="gracias" id="gracias" hidden aria-live="polite"><p class="gt"><span data-fr="Merci d’avoir répondu à notre invitation&amp;nbsp;!">¡Gracias por confirmar tu invitación!</span></p>
-    <p class="nota"><span data-fr="Si WhatsApp ne s’est pas ouvert ou si vous n’avez pas envoyé le message, ">Si no se abrió WhatsApp o no enviaste el mensaje, </span><a href="#" id="otravez"><span data-fr="réessayez">vuelve a intentarlo</span></a>.</p></div>
+    <p class="nota"><span class="sin-api" data-fr="Si WhatsApp ne s’est pas ouvert ou si vous n’avez pas envoyé le message, ">Si no se abrió WhatsApp o no enviaste el mensaje, </span><span class="con-api" data-fr="Quelque chose a changé&amp;nbsp;? ">¿Algo cambió? </span><a href="#" id="otravez"><span class="sin-api" data-fr="réessayez">vuelve a intentarlo</span><span class="con-api" data-fr="modifiez votre réponse">cambia tu respuesta</span></a>.</p></div>
 </section>
 
 <div class="hueco chico"></div>
@@ -333,7 +336,8 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   <p class="intro"><span data-fr="Vous voyez le mariage sous des angles que nous ne verrons pas. Partagez ici vos photos de la journée.">Ustedes ven la boda desde ángulos que nosotros no. Compartan aquí sus fotos del día.</span></p>
   <div class="polas" id="polas"></div>
   <div class="centro"><label class="btn lg" for="fotos"><span data-fr="Ajouter mes photos">Subir mis fotos</span></label><input type="file" id="fotos" accept="image/*" multiple hidden></div>
-  <p class="nota"><span data-fr="Pour l’instant, les photos ne s’affichent que sur votre téléphone&amp;nbsp;; elles seront enregistrées dans le dossier Drive dès qu’il sera prêt">Por ahora las fotos solo se ven en tu teléfono; se guardarán en la carpeta de Drive cuando la confirmemos</span></p>
+  <p class="estado" id="estfotos" aria-live="polite"></p>
+  <p class="nota"><span class="sin-api" data-fr="Pour l’instant, les photos ne s’affichent que sur votre téléphone&amp;nbsp;; elles seront enregistrées dans le dossier Drive dès qu’il sera prêt">Por ahora las fotos solo se ven en tu teléfono; se guardarán en la carpeta de Drive cuando la confirmemos</span><span class="con-api" data-fr="Vos photos sont enregistrées dans l’album des mariés">Tus fotos se guardan en el álbum de los novios</span></p>
 </section>
 
 <div class="hueco chico"></div>
@@ -356,7 +360,8 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   <label class="clip lg" for="vids" id="clip"><video id="clipv" muted loop playsinline></video><span class="cta"><i></i><span data-fr="Touchez pour ajouter votre vidéo">Toca para subir tu clip</span></span><span class="cuantos lg" id="cuantos" hidden></span></label>
   <input type="file" id="vids" accept="video/*" multiple hidden>
   <p class="err" id="avisoclip" aria-live="polite"></p>
-  <p class="nota"><span data-fr="Pour l’instant, les vidéos ne s’affichent que sur votre téléphone&amp;nbsp;; elles seront enregistrées dans le dossier Drive dès qu’il sera prêt">Por ahora los clips solo se ven en tu teléfono; se guardarán en la carpeta de Drive cuando la confirmemos</span></p>
+  <p class="estado" id="estclips" aria-live="polite"></p>
+  <p class="nota"><span class="sin-api" data-fr="Pour l’instant, les vidéos ne s’affichent que sur votre téléphone&amp;nbsp;; elles seront enregistrées dans le dossier Drive dès qu’il sera prêt">Por ahora los clips solo se ven en tu teléfono; se guardarán en la carpeta de Drive cuando la confirmemos</span><span class="con-api" data-fr="Vos vidéos sont enregistrées dans l’album des mariés">Tus clips se guardan en el álbum de los novios</span></p>
 </section>
 
 <div class="hueco"></div>
@@ -426,33 +431,50 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   // Confirmación de asistencia → WhatsApp
   const telES='524421341703',telFR=''; // WhatsApp para confirmaciones: español → Gaby (+52 442 134 1703); francés → pendiente (mientras, también Gaby)
   const tel=()=>FR()&&telFR?telFR:telES;
+  const API=''; // URL del servicio de Google (Apps Script) de la cuenta de la boda. Vacío = confirmar por WhatsApp y fotos solo en el teléfono
+  if(API)b.classList.add('api');
+  const minombre=()=>($('nombre').value.trim()||(()=>{try{return localStorage.getItem('gyb-nombre')||''}catch(_){return ''}})());
+  // Sube archivos a Drive por el servicio: pide una dirección de subida y manda el archivo directo, con avance
+  const subeUno=(f,avance)=>new Promise(async res=>{try{
+    const j=await (await fetch(API,{method:'POST',body:new URLSearchParams({accion:'subir',tipo:f.type,tam:String(f.size),nombre:f.name,quien:minombre()})})).json();if(!j.ok)throw 0;
+    const x=new XMLHttpRequest();x.open('PUT',j.url);x.setRequestHeader('Content-Type',f.type);
+    x.upload.onprogress=ev=>{if(ev.lengthComputable)avance(ev.loaded/ev.total)};x.onload=()=>res(x.status>=200&&x.status<300);x.onerror=()=>res(false);x.send(f)}catch(_){res(false)}});
+  const subeVarios=async(fs,el,esFoto)=>{if(!API||!fs.length)return;let bien=0,mal=0;
+    for(let i=0;i<fs.length;i++){const ok=await subeUno(fs[i],k=>{el.textContent=(FR()?`Envoi ${i+1} sur ${fs.length}… ${Math.round(k*100)} %`:`Subiendo ${i+1} de ${fs.length}… ${Math.round(k*100)} %`)});ok?bien++:mal++}
+    el.textContent=(bien?(FR()?`✓ ${bien} ${esFoto?(bien>1?'photos enregistrées':'photo enregistrée'):(bien>1?'vidéos enregistrées':'vidéo enregistrée')} dans l’album`:`✓ ${bien} ${esFoto?(bien>1?'fotos guardadas':'foto guardada'):(bien>1?'clips guardados':'clip guardado')} en el álbum`):'')+(mal?(FR()?` · ${mal} non envoyée(s), réessayez`:` · ${mal} no se pudo subir, inténtalo de nuevo`):'')};
   const ponWa2=()=>$('wa2').href=`https://wa.me/${tel()}?text=${encodeURIComponent(FR()?'Bonjour Baptiste, j’ai une question sur le mariage :':'Hola Gabi, tengo una duda sobre la boda:')}`;
   pintaIt();ponWa2();addEventListener('idioma',()=>{pintaIt();ponWa2();$('err').textContent='';$('avisoclip').textContent=''});
   const asiste=()=>$('si').checked;
   const pers=()=>{$('lblpers').style.display=asiste()?'':'none'};
   $('si').addEventListener('change',pers);$('no').addEventListener('change',pers);
-  $('formrsvp').addEventListener('submit',e=>{e.preventDefault();
+  $('formrsvp').addEventListener('submit',async e=>{e.preventDefault();
     const n=$('nombre').value.trim();if(!n){$('err').textContent=FR()?'Indiquez votre nom pour confirmer.':'Escribe tu nombre para confirmar.';$('nombre').focus();return}$('err').textContent='';
     const p=+$('personas').value,m=$('mensaje').value.trim();
     let t=FR()?(asiste()?`Bonjour, c’est ${n}. Je confirme ma présence au mariage de Gabriela et Baptiste : ${p} ${p>1?'personnes':'personne'}.`:`Bonjour, c’est ${n}. Malheureusement, je ne pourrai pas assister au mariage de Gabriela et Baptiste.`)
       :(asiste()?`Hola, soy ${n}. Confirmo mi asistencia a la boda de Gabriela y Baptiste: ${p} ${p>1?'personas':'persona'}.`:`Hola, soy ${n}. Lamentablemente no podré asistir a la boda de Gabriela y Baptiste.`);
     if(m)t+=FR()?`\n\nMessage : ${m}`:`\n\nMensaje: ${m}`;
+    try{localStorage.setItem('gyb-nombre',n)}catch(_){}
+    if(API){const bt=$('formrsvp').querySelector('button');bt.disabled=true;
+      try{const j=await (await fetch(API,{method:'POST',body:new URLSearchParams({accion:'rsvp',nombre:n,asiste:asiste()?'si':'no',personas:String(p),mensaje:m,idioma:FR()?'fr':'es'})})).json();if(!j.ok)throw 0;gracias(true)}
+      catch(_){$('err').innerHTML=(FR()?'Impossible d’envoyer votre réponse. Réessayez ou ':'No se pudo enviar tu respuesta. Intenta de nuevo o ')+`<a href="https://wa.me/${tel()}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${FR()?'confirmez par WhatsApp':'confirma por WhatsApp'}</a>.`}
+      finally{bt.disabled=false}return}
     const a=document.createElement('a');a.href=`https://wa.me/${tel()}?text=${encodeURIComponent(t)}`;a.target='_blank';a.rel='noopener';a.click();gracias(true)});
   const gracias=on=>{$('formrsvp').hidden=on;$('rsvpintro').hidden=on;$('gracias').hidden=!on;try{on?localStorage.setItem('gyb-rsvp','1'):localStorage.removeItem('gyb-rsvp')}catch(_){}};
   $('otravez').addEventListener('click',e=>{e.preventDefault();gracias(false);$('nombre').focus()});
   try{if(localStorage.getItem('gyb-rsvp'))gracias(true)}catch(_){}
   // Fotos de invitados en formato polaroid (vista previa local)
-  $('fotos').addEventListener('change',e=>{const box=$('polas');
-    for(const f of e.target.files){if(!f.type.startsWith('image/'))continue;
+  $('fotos').addEventListener('change',e=>{const box=$('polas'),sel=[...e.target.files].filter(f=>f.type.startsWith('image/'));subeVarios(sel,$('estfotos'),true);
+    for(const f of sel){
       const d=document.createElement('div');d.className='nueva lg';d.style.setProperty('--r',(Math.random()*6-3).toFixed(1)+'deg');
       const i=document.createElement('i');i.style.backgroundImage=`url(${URL.createObjectURL(f)})`;
       const s=document.createElement('span');s.textContent='Tu foto';d.append(i,s);box.prepend(d);[...box.querySelectorAll(':scope>div:not(.nueva)')].pop()?.remove()}
     e.target.value=''});
   // Clip: un solo recuadro; lo que eliges se sube y se reproduce ahí (vista previa local, máximo 30 s)
   let nclips=0;
-  $('vids').addEventListener('change',e=>{const fs=[...e.target.files].filter(f=>f.type.startsWith('video/'));e.target.value='';const largos=[];let hechos=0;
+  $('vids').addEventListener('change',e=>{const fs=[...e.target.files].filter(f=>f.type.startsWith('video/'));e.target.value='';const largos=[],buenos=[];let hechos=0;
     fs.forEach(f=>{const url=URL.createObjectURL(f),t=document.createElement('video');t.preload='metadata';t.src=url;
-      t.onloadedmetadata=()=>{hechos++;if(t.duration>30.5){largos.push(f.name);URL.revokeObjectURL(url)}else{nclips++;const v=$('clipv');v.src=url;v.play().catch(()=>{});$('clip').classList.add('con');const c=$('cuantos');c.hidden=false;c.textContent=nclips>1?`${nclips} clips · toca para agregar más`:'Tu clip · toca para agregar más'}
+      t.onloadedmetadata=()=>{hechos++;if(t.duration>30.5){largos.push(f.name);URL.revokeObjectURL(url)}else{nclips++;buenos.push(f);const v=$('clipv');v.src=url;v.play().catch(()=>{});$('clip').classList.add('con');const c=$('cuantos');c.hidden=false;c.textContent=nclips>1?`${nclips} clips · toca para agregar más`:'Tu clip · toca para agregar más'}
+        if(hechos===fs.length)subeVarios(buenos,$('estclips'),false);
         if(hechos===fs.length)$('avisoclip').textContent=largos.length?(FR()?`${largos.length>1?'Ces vidéos durent':'Cette vidéo dure'} plus de 30 secondes : ${largos.join(', ')}. Raccourcissez-la depuis votre galerie et ajoutez-la à nouveau.`:`${largos.length>1?'Estos clips duran':'Este clip dura'} más de 30 segundos: ${largos.join(', ')}. Recórtalo desde tu galería y vuelve a subirlo.`):''}})});
   // ===== Movimiento con el scroll (a partir de «Nosotros») =====
   const l1=$('l1'),l2=$('l2'),nov=$('nov'),glow=$('glow'),cv=$('petalos'),cx=cv.getContext('2d'),nos=$('nosotros'),hoja=$('hoja');
