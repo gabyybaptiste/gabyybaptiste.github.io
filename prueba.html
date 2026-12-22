@@ -426,7 +426,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   // Confirmación de asistencia → WhatsApp
   const telES='524421341703',telFR=''; // WhatsApp para confirmaciones: español → Gaby (+52 442 134 1703); francés → pendiente (mientras, también Gaby)
   const tel=()=>FR()&&telFR?telFR:telES;
-  const ponWa2=()=>$('wa2').href=`https://wa.me/${tel()}?text=${encodeURIComponent(FR()?'Bonjour Gabriela et Baptiste, j’ai une question sur le mariage :':'Hola Gabriela y Baptiste, tengo una duda sobre la boda:')}`;
+  const ponWa2=()=>$('wa2').href=`https://wa.me/${tel()}?text=${encodeURIComponent(FR()?'Bonjour Baptiste, j’ai une question sur le mariage :':'Hola Gabi, tengo una duda sobre la boda:')}`;
   pintaIt();ponWa2();addEventListener('idioma',()=>{pintaIt();ponWa2();$('err').textContent='';$('avisoclip').textContent=''});
   const asiste=()=>$('si').checked;
   const pers=()=>{$('lblpers').style.display=asiste()?'':'none'};
