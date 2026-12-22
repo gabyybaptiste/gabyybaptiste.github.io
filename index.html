@@ -255,6 +255,12 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 <style>
 #rsvp h2{font-size:calc(var(--w)*.108);white-space:nowrap}
 #cuando{padding-bottom:40px}#rsvp{padding-top:40px}
+#rsvp [hidden]{display:none!important}
+#rsvp .gracias{text-align:center;padding:6px 0 2px;animation:gr .9s ease both}
+#rsvp .gracias .gt{margin:0;font:400 calc(var(--w)*.072) "IM Fell English SC",serif;letter-spacing:.03em;line-height:1.25;color:var(--montana-d)}
+#rsvp .gracias .gt::before{content:"";display:block;width:34px;height:34px;margin:0 auto 10px;background:url(flores/ramo.webp) center/contain no-repeat;opacity:.85}
+#rsvp .gracias a{color:inherit}
+@keyframes gr{from{opacity:0;transform:translateY(10px)}}
 #rsvp .favor{margin:5px 0 0;text-align:center;font-style:italic;font-size:20px;color:var(--montana-d)}
 .form{max-width:360px;margin:0 auto;display:grid;gap:14px}
 .form label{font-size:15px;color:var(--montana-d)}
@@ -271,7 +277,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 <section id="rsvp" class="panel">
   <span class="stk lg top" aria-hidden="true"><img src="st_sobre.webp" alt=""></span>
   <p class="favor"><span data-fr="Merci de">Favor de</span></p><h2><span data-fr="Confirmer votre présence">Confirmar tu asistencia</span></h2>
-  <p class="intro"><span data-fr="Remplissez ces informations&amp;nbsp;: WhatsApp s’ouvrira avec votre message prêt à envoyer.">Llena estos datos y se abrirá WhatsApp con tu mensaje listo para enviar.</span></p>
+  <p class="intro" id="rsvpintro"><span data-fr="Remplissez ces informations&amp;nbsp;: WhatsApp s’ouvrira avec votre message prêt à envoyer.">Llena estos datos y se abrirá WhatsApp con tu mensaje listo para enviar.</span></p>
   <form class="form" id="formrsvp" novalidate>
     <label for="nombre"><span data-fr="Nom ou famille">Nombre o familia</span><input id="nombre" autocomplete="name" placeholder="Ej. Familia López" data-fr-placeholder="Ex. Famille Martin"></label>
     <fieldset class="opc"><legend><span data-fr="Serez-vous des nôtres&amp;nbsp;?">¿Nos acompañas?</span></legend>
@@ -283,6 +289,8 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
     <p class="err" id="err" aria-live="polite"></p>
     <button class="btn lg tinta"><span data-fr="Confirmer par WhatsApp">Confirmar por WhatsApp</span></button>
   </form>
+  <div class="gracias" id="gracias" hidden aria-live="polite"><p class="gt"><span data-fr="Merci d’avoir répondu à notre invitation&amp;nbsp;!">¡Gracias por confirmar tu invitación!</span></p>
+    <p class="nota"><span data-fr="Si WhatsApp ne s’est pas ouvert ou si vous n’avez pas envoyé le message, ">Si no se abrió WhatsApp o no enviaste el mensaje, </span><a href="#" id="otravez"><span data-fr="réessayez">vuelve a intentarlo</span></a>.</p></div>
 </section>
 
 <div class="hueco chico"></div>
@@ -429,7 +437,10 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
     let t=FR()?(asiste()?`Bonjour, c’est ${n}. Je confirme ma présence au mariage de Gabriela et Baptiste : ${p} ${p>1?'personnes':'personne'}.`:`Bonjour, c’est ${n}. Malheureusement, je ne pourrai pas assister au mariage de Gabriela et Baptiste.`)
       :(asiste()?`Hola, soy ${n}. Confirmo mi asistencia a la boda de Gabriela y Baptiste: ${p} ${p>1?'personas':'persona'}.`:`Hola, soy ${n}. Lamentablemente no podré asistir a la boda de Gabriela y Baptiste.`);
     if(m)t+=FR()?`\n\nMessage : ${m}`:`\n\nMensaje: ${m}`;
-    const a=document.createElement('a');a.href=`https://wa.me/${tel()}?text=${encodeURIComponent(t)}`;a.target='_blank';a.rel='noopener';a.click()});
+    const a=document.createElement('a');a.href=`https://wa.me/${tel()}?text=${encodeURIComponent(t)}`;a.target='_blank';a.rel='noopener';a.click();gracias(true)});
+  const gracias=on=>{$('formrsvp').hidden=on;$('rsvpintro').hidden=on;$('gracias').hidden=!on;try{on?localStorage.setItem('gyb-rsvp','1'):localStorage.removeItem('gyb-rsvp')}catch(_){}};
+  $('otravez').addEventListener('click',e=>{e.preventDefault();gracias(false);$('nombre').focus()});
+  try{if(localStorage.getItem('gyb-rsvp'))gracias(true)}catch(_){}
   // Fotos de invitados en formato polaroid (vista previa local)
   $('fotos').addEventListener('change',e=>{const box=$('polas');
     for(const f of e.target.files){if(!f.type.startsWith('image/'))continue;
