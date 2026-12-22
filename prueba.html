@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gabriela & Baptiste</title>
+<meta name="claude:search" content="Invitación de boda web de una sola página: un paisaje en acuarela de montañas y flores silvestres con los novios ilustrados queda fijo de fondo, y el scroll funciona como un paseo por el sendero: el paisaje se acerca hacia los novios con capas en profundidad, caen pétalos de acuarela y un ramito recorre el camino y el contenido aparece sobre bandas de neblina de vidrio estilo Liquid Glass. Se abre desde un sobre con sello de lacre: portada con monograma y cuenta regresiva, álbum de fotos en polaroid y clips de invitados, cuándo y dónde con mapas, confirmación por WhatsApp y lluvia de sobres.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Gabriela y Baptiste se casan · Gabriela et Baptiste se marient · 3 de junio de 2027 · 3 juin 2027">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gabriela & Baptiste · ¡Nos casamos! · Nous nous marions !">
+<meta property="og:description" content="3 de junio de 2027 · 3 juin 2027">
+<meta property="og:url" content="https://gabyybaptiste.github.io/">
+<meta property="og:image" content="https://gabyybaptiste.github.io/sobre-whatsapp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#9BBDC9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Mea+Culpa&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* Base: paisaje fijo con los novios + paneles Liquid Glass encima */
+:root{color-scheme:light;--montana:#677293;--montana-d:#4E5878;--salvia:#899F75;--pino:#63846E;--marfil:#FAF8F3;--tinta:#333C55;--w:min(100vw,480px)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#E3E9E6;color:var(--tinta);font:17px/1.55 "IM Fell English",Georgia,serif;overflow-x:hidden;overflow-x:clip}
+body.cerrado{overflow:hidden}
+html:has(body.cerrado){overflow:hidden}
+body::before{content:"";position:fixed;inset:-60px;background:url(bg_s.webp) center/cover;filter:blur(30px) saturate(1.1);z-index:-3}
+.paper{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* Liquid Glass: desenfoque + saturación del fondo, brillo especular en el borde superior y sombra suave */
+.glass{position:relative;background:linear-gradient(150deg,rgba(255,255,255,.52),rgba(255,255,255,.22) 55%,rgba(255,255,255,.32));-webkit-backdrop-filter:blur(18px) saturate(175%);backdrop-filter:blur(18px) saturate(175%);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25),inset 0 0 22px rgba(255,255,255,.18),0 10px 34px rgba(50,62,92,.18);border-radius:28px}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 60% at 15% 0%,rgba(255,255,255,.55),transparent 55%),radial-gradient(80% 40% at 100% 100%,rgba(255,255,255,.2),transparent 60%);mix-blend-mode:soft-light}
+/* Liquid Glass, como la píldora «Desliza»: casi transparente, borde brillante, el paisaje se ve detrás */
+.lg{background:linear-gradient(160deg,rgba(255,255,255,.44),rgba(255,255,255,.14) 50%,rgba(255,255,255,.28));-webkit-backdrop-filter:blur(8px) saturate(185%) brightness(1.06);backdrop-filter:blur(8px) saturate(185%) brightness(1.06);border:1.5px solid rgba(255,255,255,.82);box-shadow:inset 0 2px 1.5px rgba(255,255,255,.95),inset 0 -2px 4px rgba(255,255,255,.55),inset 2px 0 4px rgba(255,255,255,.3),inset -2px 0 4px rgba(255,255,255,.3),inset 0 0 18px rgba(255,255,255,.22),0 8px 22px rgba(46,58,90,.2),0 1px 2px rgba(46,58,90,.14)}
+.lg.tinta{background:linear-gradient(160deg,rgba(103,114,147,.9),rgba(78,88,120,.78) 55%,rgba(103,114,147,.86));border-color:rgba(255,255,255,.6);color:#fff;text-shadow:0 1px 2px rgba(30,36,60,.35)}
+h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);margin:0 0 .2em;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:26px;color:var(--montana-d);font:17px "IM Fell English SC",serif;letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--montana);outline-offset:3px}
+.nota{font-size:13px;font-style:italic;color:#555d74;text-align:center;margin:.6em 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.css">
+</head>
+<body class="cerrado">
+
+<!-- ESCENA FIJA en capas: el scroll es un paseo por el sendero hacia los novios -->
+<style>
+.escena{position:fixed;top:0;left:50%;transform:translateX(-50%);width:var(--w);height:100vh;height:100lvh;z-index:-1;overflow:hidden;background:#cfe0ea}
+.escena>*{position:absolute;inset:0;will-change:transform}
+.l1,.l2{background:url(bg.webp) center bottom/cover;transform-origin:50% 86%}
+.l2{transform-origin:50% 100%;filter:blur(1.5px) saturate(1.08);
+  -webkit-mask-image:radial-gradient(60% 38% at 0% 100%,#000 45%,transparent 100%),radial-gradient(60% 38% at 100% 100%,#000 45%,transparent 100%);
+  mask-image:radial-gradient(60% 38% at 0% 100%,#000 45%,transparent 100%),radial-gradient(60% 38% at 100% 100%,#000 45%,transparent 100%)}
+.nov{inset:auto 0 7.5% 0;height:29%;display:flex;justify-content:center;transform-origin:50% 100%}
+.nov img{height:100%;width:auto;display:block;transform:translateY(16px);opacity:0;transition:opacity 1.4s ease 1.2s,transform 1.6s cubic-bezier(.2,.7,.2,1) 1.2s}
+.s4 .nov img{opacity:1;transform:none}
+.glow{background:radial-gradient(90% 55% at 50% 40%,rgba(255,214,150,.55),rgba(255,190,140,.15) 60%,transparent 80%);mix-blend-mode:soft-light;opacity:0}
+.escena>#petalos{width:100%;height:100%;pointer-events:none;opacity:0;will-change:auto}
+#petalos.on{opacity:1}
+#petalos{transition:none}
+@media (max-height:700px){.nov{height:24%}}
+</style>
+<div class="escena" aria-hidden="true">
+  <div class="l1" id="l1"></div>
+  <canvas id="petalos"></canvas>
+  <div class="nov" id="nov"><img src="novios.webp" alt="" width="1376" height="2208"></div>
+  <div class="l2" id="l2"></div>
+  <div class="glow" id="glow"></div>
+</div>
+
+<!-- 0 · SOBRE -->
+<style>
+.sobre{position:fixed;inset:0;z-index:50;display:grid;place-items:center;perspective:1400px;transition:opacity .8s ease 1.1s}
+.sobre::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(250,248,243,.4),rgba(250,248,243,.85));transition:opacity 1.4s ease}
+.env{transition:transform 1.5s cubic-bezier(.55,0,.25,1),opacity 1.1s ease .2s}
+.env{--e:min(88vw,400px);position:relative;width:var(--e);height:calc(var(--e)*.68);margin-top:10vh}
+.env>*{position:absolute;inset:0}
+.back{background-color:#EFEAE0;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 30px 60px -20px rgba(60,70,95,.45),0 6px 14px rgba(60,70,95,.15)}
+/* Realismo del sobre (mismo diseño): textura fina tomada de papel real + luz y sombras cálidas */
+.env .paper{background-image:url(papel.webp);background-size:256px 256px;background-blend-mode:multiply}
+.env .pocket.paper{background-image:url(papel.webp),linear-gradient(to top,rgba(110,95,70,.07),transparent 55%);background-size:256px 256px,100% 100%;background-position:37px 91px,0 0}
+.env .flap i.paper:first-child{background-image:url(papel.webp),linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 60%,rgba(110,95,70,.04));background-size:256px 256px,100% 100%;background-position:120px 40px,0 0}
+.slot{clip-path:inset(-400% 0 0 0);z-index:1}
+.card-in{position:absolute;left:5%;width:90%;top:5%;aspect-ratio:5/7;background:url(bg.webp) center/cover;border-radius:2px;box-shadow:0 10px 24px rgba(46,58,90,.18);transition:transform 1.6s cubic-bezier(.22,.61,.36,1),opacity 1.2s ease}
+.pocket{z-index:2;background-color:#F6F2EA;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.pocket::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.4%,rgba(120,105,80,.16) 49.9%,rgba(255,255,255,.45) 50.4%,transparent 51.1%),linear-gradient(to bottom left,transparent 49.4%,rgba(120,105,80,.16) 49.9%,rgba(255,255,255,.45) 50.4%,transparent 51.1%)}
+.flap{height:58%;transform-origin:50% 0;transition:transform 1.2s cubic-bezier(.65,0,.35,1),z-index 0s .6s;transform-style:preserve-3d;z-index:3}
+.flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden}
+.flap i:first-child{background-color:#F3EEE4;filter:drop-shadow(0 1px 1px rgba(80,68,50,.22)) drop-shadow(0 4px 6px rgba(80,68,50,.14))}
+.flap i:last-child{background-color:#E6DFD2;transform:rotateX(180deg);clip-path:polygon(0 100%,100% 100%,50% 0)}
+.seal{-webkit-appearance:none;appearance:none;outline:none;-webkit-tap-highlight-color:transparent;position:absolute;left:50%;top:58%;width:82px;height:83px;margin:-41px 0 0 -41px;z-index:4;border:0;padding:0;cursor:pointer;background:none;border-radius:50%;transition:transform .8s cubic-bezier(.22,.61,.36,1),opacity .6s ease .15s}
+/* sello: la sombra va dentro de la imagen (sin filter CSS, que Safari/iOS dibuja como recuadro) */
+.seal img{position:absolute;left:-20%;top:-19.8%;width:140%;height:152%;max-width:none;display:block;pointer-events:none}
+.seal:active{transform:scale(.97)}
+
+@keyframes pulse{50%{transform:scale(1.06)}}
+.hint{position:absolute;left:0;right:0;top:calc(100% + 26px);bottom:auto;text-align:center;font-style:italic;color:var(--montana-d);transition:opacity .4s}
+.to{top:auto;height:30%;display:grid;place-items:center;z-index:2;font:19px "IM Fell English SC",serif;color:var(--montana);letter-spacing:.08em}
+.s1 .seal{transform:translateY(-18px) scale(1.15) rotate(-8deg);opacity:0}.s1 .hint{opacity:0}
+.s2 .flap{transform:rotateX(180deg);z-index:0}
+.s3 .card-in{transform:translateY(-62%) scale(1.03)}
+.s4 .sobre{opacity:0;pointer-events:none}
+.s4 .sobre::before{opacity:0}
+.s4 .env{transform:translateY(48vh);opacity:0}
+.s4 .card-in{transform:translateY(-70%) scale(1.35);opacity:0}
+</style>
+<div class="sobre" id="sobre">
+  <div class="env">
+    <div class="back paper"></div>
+    <div class="slot"><div class="card-in"></div></div>
+    <div class="pocket paper"></div>
+    <div class="to">Gabriela &amp; Baptiste</div>
+    <div class="flap"><i class="paper"></i><i class="paper"></i></div>
+    <button class="seal" id="seal" aria-label="Abrir la invitación" data-fr-aria-label="Ouvrir l’invitation"><img src="sello-sombra.webp" alt="" width="560" height="614"></button>
+    <p class="hint"><span data-fr="Touchez le sceau pour ouvrir">Toca el sello para abrir</span></p>
+  </div>
+</div>
+
+<!-- Música -->
+<style>
+.musica{position:fixed;z-index:40;top:max(12px,env(safe-area-inset-top));right:max(12px,calc(50vw - 240px + 12px));width:46px;height:46px;border-radius:50%;padding:0;color:var(--montana-d);cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .6s 1s}
+.s4 .musica{opacity:1}
+.idioma{position:fixed;z-index:60;top:max(12px,env(safe-area-inset-top));left:max(12px,calc(50vw - 240px + 12px));height:46px;padding:0 5px;border-radius:23px;display:flex;align-items:center;gap:2px}
+.idioma button{min-width:42px;height:36px;padding:0;border:0;border-radius:18px;background:none;cursor:pointer;font:14px "IM Fell English SC",serif;letter-spacing:.06em;color:var(--montana-d);-webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
+.idioma button[aria-pressed="true"]{background:linear-gradient(160deg,rgba(103,114,147,.72),rgba(78,88,120,.55));color:#fff}
+[data-fr],[data-fr] *{transition:opacity .25s ease}.cambiando [data-fr]{opacity:0}
+.musica svg{width:20px;height:20px;position:relative}
+.musica.on svg{animation:gira 4s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+</style>
+<nav class="idioma lg" aria-label="Idioma · Langue"><button type="button" data-l="es" lang="es" aria-pressed="true">ES</button><button type="button" data-l="fr" lang="fr" aria-pressed="false">FR</button></nav>
+<button class="musica lg" id="musica" aria-label="Pausar o poner la música" data-fr-aria-label="Mettre en pause ou relancer la musique" title="Pausar o poner la música" data-fr-title="Mettre en pause ou relancer la musique">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+</button>
+<audio id="audio" loop preload="auto" src="cancion.mp3"></audio>
+
+<main class="hoja" id="hoja">
+<svg class="sendero" id="sendero" aria-hidden="true"><path id="ruta"/><image id="punta" href="flores/ramo.webp" width="42" height="61" x="-99" y="-99"/></svg>
+
+<style>
+.hoja{width:var(--w);margin:0 auto;position:relative}
+/* Velo: banda clara con bordes difuminados (sin aristas). Sin desenfoque propio para que cada pieza de vidrio refracte el paisaje */
+.panel{position:relative;padding:96px 26px 96px;background:linear-gradient(to bottom,rgba(248,249,246,0),rgba(248,249,246,.5) 120px,rgba(248,249,246,.5) calc(100% - 120px),rgba(248,249,246,0))}
+.panel p,.panel li,.panel label,.panel legend{text-shadow:0 0 10px rgba(255,255,255,.95),0 0 2px rgba(255,255,255,.8)}
+.panel h2{text-shadow:0 0 16px rgba(255,255,255,.95)}
+/* Stickers: insignias Liquid Glass en línea con su título, sin encimarse */
+.stk{display:grid;place-items:center;width:var(--s,54px);aspect-ratio:1;border-radius:50%;flex:none;transform:scale(.6) rotate(-8deg);opacity:0;pointer-events:none;transition:transform .7s cubic-bezier(.3,1.5,.5,1) .3s,opacity .4s ease .3s}
+.stk img{width:74%;height:74%;object-fit:contain;filter:saturate(.92) drop-shadow(0 1px 1px rgba(46,58,90,.18))}
+.stk.top{margin:0 auto 6px}
+/* Oxford: sticker troquelado (borde blanco), pegado debajo del marco */
+#nosotros{padding-bottom:28px}#cuando{padding-top:28px}
+.entre{position:relative;z-index:2;margin:0 auto;display:flex;justify-content:center;align-items:flex-end;gap:20px}
+.entre .oxst{margin:0}
+.entre .oxst.pel{width:56px}
+.oxst{display:block;width:78px;height:auto;margin:0 auto;position:relative;z-index:2;transform:rotate(-5deg) scale(.6);opacity:0;filter:drop-shadow(0 1px 1.5px rgba(46,58,90,.2)) drop-shadow(0 5px 8px rgba(46,58,90,.12));transition:transform .7s cubic-bezier(.3,1.5,.5,1) .3s,opacity .4s ease .3s}
+.oxst.in{opacity:.95;transform:rotate(-5deg) scale(1)}
+.oxst.scroll{transition:none}
+.die{width:46px;height:auto;flex:none;transform:rotate(8deg) scale(.6);opacity:0;filter:drop-shadow(0 1px 1px rgba(46,58,90,.2)) drop-shadow(0 4px 6px rgba(46,58,90,.12));transition:transform .7s cubic-bezier(.3,1.5,.5,1) .3s,opacity .4s ease .3s}
+.in .die{opacity:.95;transform:rotate(8deg) scale(1)}
+.con-die{display:flex;flex-direction:column;align-items:center;gap:4px}
+.die.alto{order:-1;width:58px;margin:0 0 2px}
+.lugar:nth-of-type(2n) .die{--g:-8deg}
+.lugar h3{display:flex;align-items:center;justify-content:center;gap:10px}
+.stk.in,.in .stk{opacity:1;transform:none}
+.hueco{height:30vh;height:30svh}
+.hueco.chico{height:18vh;height:18svh}
+/* Aparición al entrar: sube, se enfoca y aparece */
+[data-r]{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),filter .9s ease;transition-delay:var(--d,0s)}
+[data-r].in{opacity:1;transform:none;filter:none}
+
+.intro{text-align:center;max-width:32ch;margin:0 auto 20px}
+.centro{text-align:center}
+</style>
+
+<!-- 1 · PORTADA: todo en la zona del cielo -->
+<style>
+#inicio{position:relative;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;padding:max(19vh,130px) 16px 0;padding:max(19svh,130px) 16px 0;text-align:center}
+/* monograma arriba a la izquierda, en balance con el botón de música a la derecha */
+.mono[hidden]{display:none}
+.mono{position:absolute;left:16px;top:max(12px,env(safe-area-inset-top));width:68px;height:auto;display:block;filter:drop-shadow(0 0 10px rgba(255,255,255,.9))}
+.mono text{text-anchor:middle}
+.pre{position:relative;top:-60px;margin:.1em 0 0;font-style:italic;color:var(--montana-d);font-size:25px}
+.names{margin:0 0 .32em;font:400 calc(var(--w)*.172)/.9 "Mea Culpa",cursive;color:var(--montana-d);text-shadow:0 0 18px rgba(255,255,255,.8)}
+.names span{display:block}
+.names .n1{transform:translateX(-9%)}
+.names .n2{transform:translateX(9%)}
+.names .amp{font-size:.36em;line-height:1.05;color:var(--montana)}
+.fecha{margin:.35em 0 0;font:calc(var(--w)*.043)/1.2 "IM Fell English SC",serif;letter-spacing:.09em;color:var(--tinta)}
+.cuenta{display:flex;gap:6px;margin-top:10px;padding:8px 10px;border-radius:22px}
+.cuenta div{width:58px;position:relative}
+.cuenta b{display:block;font:400 24px/1.1 "IM Fell English",serif;color:var(--montana-d)}
+.cuenta small{font-size:12px;color:#4c546b}
+.cuenta div+div{border-left:1px solid rgba(255,255,255,.7)}
+.baja{position:absolute;left:0;right:0;width:max-content;bottom:max(10px,env(safe-area-inset-bottom));margin:0 auto;padding:6px 16px;border-radius:18px;font-style:italic;color:var(--montana-d);font-size:14px;animation:flota 2.4s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(5px)}}
+#inicio>*{opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s ease}
+.s4 #inicio>*{opacity:1;transform:none}
+.s4 #inicio>:nth-child(2){transition-delay:.15s}.s4 #inicio>:nth-child(3){transition-delay:.3s}.s4 #inicio>:nth-child(4){transition-delay:.45s}.s4 #inicio>:nth-child(5){transition-delay:.6s}.s4 #inicio>:nth-child(6){transition-delay:.9s}
+@media (max-height:700px){#inicio{padding-top:100px}.names{font-size:calc(var(--w)*.135)}.mono{width:56px}}
+</style>
+<section id="inicio">
+  <img class="mono" hidden src="monograma.svg" alt="Monograma G y B" data-fr-alt="Monogramme G et B" width="687" height="687">
+  <p class="pre"><span data-fr="Nous nous marions&amp;nbsp;!">¡Nos casamos!</span></p>
+  <h1 class="names"><span class="n1">Gabriela</span><span class="amp">&amp;</span><span class="n2">Baptiste</span></h1>
+  <p class="baja lg"><span data-fr="Faites défiler ↓">Desliza ↓</span></p>
+</section>
+
+<div class="hueco chico"></div>
+
+<!-- 1 · NOSOTROS -->
+<style>
+.sendero{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:-1;overflow:visible}
+.sendero path{fill:none;stroke:none}
+#punta{opacity:0;transition:opacity 1s ease;filter:drop-shadow(0 3px 4px rgba(46,58,90,.2))}
+.ramo{position:absolute;width:34px;height:auto;margin:-4px 0 0 8px;opacity:.72;transform-origin:50% 90%;animation:mece 5s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(46,58,90,.18))}
+#nosotros h2{position:relative;display:inline-block;left:50%;transform:translateX(-50%)}
+@keyframes mece{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(5deg)}}
+.frase{text-align:center;font-style:italic;max-width:30ch;margin:6px auto 0;font-size:18px}
+.marco{margin:22px auto 0;max-width:300px;aspect-ratio:4/3;border-radius:28px;display:grid;place-items:center;text-align:center;font-style:italic;color:var(--montana-d)}
+.marco.texto{aspect-ratio:auto;display:block;max-width:340px;padding:24px 22px 34px;color:var(--tinta)}
+.marco.texto .frase{margin:0 auto;max-width:none}.marco.texto .frase+.frase{margin-top:14px}
+</style>
+<section id="nosotros" class="panel">
+  <h2><span data-fr="Nous deux">Nosotros</span></h2>
+  <div class="marco lg texto">
+    <p class="frase" data-fr="Nous avons le plaisir de vous inviter à notre mariage à la Mairie d’&lt;span style=&quot;white-space:nowrap&quot;&gt;Aix-les-Bains&lt;/span&gt;.">Tenemos el placer de invitarlos a la celebración de nuestro matrimonio en la Mairie de <span style="white-space:nowrap">Aix-les-Bains</span>, Francia.</p>
+    <p class="frase" data-fr="À la suite de la cérémonie, rejoignez-nous à Combloux, dans les Alpes, pour célébrer l’événement.">Después de la ceremonia, los invitamos a continuar la celebración en Combloux, en los Alpes.</p>
+  </div>
+</section>
+
+<div class="entre"><img class="oxst" src="st_oxford_die.webp" alt="Oxford, el perrito de los novios" data-fr-alt="Oxford, le petit chien des mariés" width="372" height="507"><img class="oxst pel" src="st_peluche_die.webp" alt="El peluche de los novios" data-fr-alt="La peluche des mariés" width="327" height="396" onerror="this.remove()"></div>
+
+<!-- 1b · CUÁNDO: fecha y cuenta regresiva -->
+<style>
+#cuando{text-align:center}
+#cuando .fecha{margin:.1em 0 0;font-size:min(24px,calc(var(--w)*.06))}
+#cuando .faltan{margin:14px 0 0;font-style:italic;font-size:18px;color:var(--montana-d)}
+#cuando .cuenta{justify-content:center;width:max-content;margin:8px auto 0}
+</style>
+<section id="cuando" class="panel">
+  <h2><span data-fr="Quand">Cuándo</span></h2>
+  <p class="fecha"><span data-fr="3 · juin · 2027">3 · junio · 2027</span></p>
+  <p class="faltan"><span data-fr="Il ne reste que">Faltan solo</span></p>
+  <div class="cuenta lg" aria-label="Cuenta regresiva para la boda" data-fr-aria-label="Compte à rebours jusqu’au mariage">
+    <div><b id="cd-d">–</b><small><span data-fr="jours">días</span></small></div><div><b id="cd-h">–</b><small><span data-fr="heures">horas</span></small></div><div><b id="cd-m">–</b><small>min</small></div><div><b id="cd-s">–</b><small><span data-fr="sec">seg</span></small></div>
+  </div>
+</section>
+
+<div class="hueco chico"></div>
+
+<!-- 2 · CONFIRMA TU ASISTENCIA -->
+<style>
+#rsvp h2{font-size:calc(var(--w)*.108);white-space:nowrap}
+#cuando{padding-bottom:40px}#rsvp{padding-top:40px}
+#rsvp .favor{margin:5px 0 0;text-align:center;font-style:italic;font-size:20px;color:var(--montana-d)}
+.form{max-width:360px;margin:0 auto;display:grid;gap:14px}
+.form label{font-size:15px;color:var(--montana-d)}
+.form input,.form select,.form textarea{width:100%;min-height:48px;margin-top:5px;border:1.5px solid rgba(255,255,255,.85);border-radius:18px;padding:10px 16px;font:16px "IM Fell English",serif;color:var(--tinta);background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.3));-webkit-backdrop-filter:blur(8px) saturate(180%);backdrop-filter:blur(8px) saturate(180%);box-shadow:inset 0 2px 1.5px rgba(255,255,255,.9),inset 0 -1px 3px rgba(255,255,255,.4),inset 0 2px 6px rgba(46,58,90,.08),0 4px 12px rgba(46,58,90,.1)}
+.form textarea{min-height:84px;resize:vertical}
+.opc{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;padding:0;margin:0}
+.opc legend{font-size:15px;color:var(--montana-d);margin-bottom:4px}
+.opc input{position:absolute;opacity:0}
+.opc label{display:grid;place-items:center;min-height:48px;border-radius:26px;cursor:pointer;font:15px "IM Fell English SC",serif;letter-spacing:.04em;color:var(--montana-d);text-shadow:none!important}
+.opc input:checked+label{background:linear-gradient(160deg,rgba(103,114,147,.72),rgba(78,88,120,.55));color:#fff;border-color:rgba(255,255,255,.6)}
+.opc input:focus-visible+label{outline:2px solid var(--montana);outline-offset:3px}
+.form .btn{width:100%;font-size:15px;letter-spacing:.03em;padding:0 16px}
+</style>
+<section id="rsvp" class="panel">
+  <span class="stk lg top" aria-hidden="true"><img src="st_sobre.webp" alt=""></span>
+  <p class="favor"><span data-fr="Merci de">Favor de</span></p><h2><span data-fr="Confirmer votre présence">Confirmar tu asistencia</span></h2>
+  <p class="intro"><span data-fr="Remplissez ces informations&amp;nbsp;: WhatsApp s’ouvrira avec votre message prêt à envoyer.">Llena estos datos y se abrirá WhatsApp con tu mensaje listo para enviar.</span></p>
+  <form class="form" id="formrsvp" novalidate>
+    <label for="nombre"><span data-fr="Nom ou famille">Nombre o familia</span><input id="nombre" autocomplete="name" placeholder="Ej. Familia López" data-fr-placeholder="Ex. Famille Martin"></label>
+    <fieldset class="opc"><legend><span data-fr="Serez-vous des nôtres&amp;nbsp;?">¿Nos acompañas?</span></legend>
+      <input type="radio" name="asiste" id="si" value="si" checked><label for="si" class="lg"><span data-fr="Oui, je serai là">Sí, ahí estaré</span></label>
+      <input type="radio" name="asiste" id="no" value="no"><label for="no" class="lg"><span data-fr="Je ne pourrai pas venir">No podré ir</span></label>
+    </fieldset>
+    <label for="personas" id="lblpers"><span data-fr="Nombre de personnes">Número de personas</span><select id="personas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    <label for="mensaje"><span data-fr="Message pour les mariés (facultatif)">Mensaje para los novios (opcional)</span><textarea id="mensaje"></textarea></label>
+    <p class="err" id="err" aria-live="polite"></p>
+    <button class="btn lg tinta"><span data-fr="Confirmer par WhatsApp">Confirmar por WhatsApp</span></button>
+  </form>
+  <p class="nota"><span data-fr="Numéro WhatsApp à venir&amp;nbsp;: pour l’instant, WhatsApp s’ouvre pour choisir le contact">Número de WhatsApp pendiente: por ahora se abre WhatsApp para elegir el contacto</span></p>
+</section>
+
+<div class="hueco chico"></div>
+
+<!-- 3 · CUÁNDO Y DÓNDE -->
+<style>
+.lugar{border-radius:26px;padding:20px 18px;margin:0 0 16px;text-align:center}
+.lugar h3{margin:0;font:400 21px "IM Fell English SC",serif;letter-spacing:.06em;color:var(--montana-d)}
+.lugar .h{font-size:27px;color:var(--pino);margin:.1em 0}
+.lugar p{margin:0 0 12px}
+.itin{list-style:none;padding:12px 18px;margin:22px auto 0;position:relative;max-width:300px;border-radius:26px}
+.itin::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;border-left:1px dashed var(--salvia)}
+.itin li{display:grid;grid-template-columns:1fr 56px 1fr;column-gap:8px;align-items:center;padding:6px 0}
+.itin .mini.grande{width:54px;height:62px}
+.itin .mini{position:relative;width:42px;height:40px;object-fit:contain;justify-self:center;transform:rotate(var(--g));filter:drop-shadow(0 1px 1px rgba(46,58,90,.2)) drop-shadow(0 3px 5px rgba(46,58,90,.1))}
+.itin b{font-weight:400;color:var(--montana-d);text-align:right}
+.itin i{width:10px;height:10px;border-radius:50%;background:#E9C85C;margin-left:7px;box-shadow:0 0 0 3px rgba(255,255,255,.8)}
+</style>
+<section id="donde" class="panel">
+  <h2 style="margin-top:-28px;margin-bottom:.45em"><span data-fr="Quand et où">Cuándo y dónde</span></h2>
+  <div class="lugar lg" style="position:relative"><h3><span data-fr="Cérémonie">Ceremonia</span><img class="die" src="st_anillos_die.webp" alt="" aria-hidden="true"></h3><div class="h">15:00 h</div><p data-fr="Mairie d’Aix-les-Bains&lt;br&gt;Place Maurice Mollard&lt;br&gt;73100 Aix-les-Bains">Mairie d’Aix-les-Bains<br>Place Maurice Mollard<br>73100 Aix-les-Bains</p><a class="btn lg" href="https://www.google.com/maps/search/?api=1&amp;query=Mairie%2C+Place+Maurice+Mollard%2C+73100+Aix-les-Bains%2C+France" target="_blank" rel="noopener" data-fr="Itinéraire">Cómo llegar</a></div>
+  <div class="lugar lg" style="position:relative"><h3><span data-fr="Réception">Recepción</span><img class="die" src="st_copas_die.webp" alt="" aria-hidden="true"></h3><div class="h">19:00 h</div><p data-fr="Chalet à Combloux&lt;br&gt;141 chemin des Aiguilles Sauvages&lt;br&gt;74920 Combloux, France">Chalet en Combloux<br>141 chemin des Aiguilles Sauvages<br>74920 Combloux, Francia</p><a class="btn lg" href="https://www.google.com/maps/search/?api=1&amp;query=141+chemin+des+Aiguilles+Sauvages%2C+74920+Combloux%2C+France" target="_blank" rel="noopener" data-fr="Itinéraire">Cómo llegar</a></div>
+  <div class="lugar lg"><h3 data-fr="Tenue">Código de vestimenta</h3><p style="margin:6px 0 0" data-fr="Tenue correcte exigée">Casual formal</p></div>
+  <ul class="itin lg" id="itin"></ul>
+</section>
+
+<div class="hueco chico"></div>
+
+<!-- 4 · SU MIRADA: FOTOS -->
+<style>
+.polas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.polas div{padding:7px 7px 24px;border-radius:8px;transform:rotate(var(--r))}
+.polas div i{display:block;aspect-ratio:1;border-radius:4px;background:var(--c) center/cover;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 2px 6px rgba(46,58,90,.12)}
+.polas div span{display:block;font:15px/1 "Mea Culpa",cursive;text-align:center;margin:6px 0 -14px;color:var(--tinta)}
+.polas div.nueva{animation:cae .7s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes cae{from{opacity:0;transform:translateY(-20px) rotate(0)}}
+</style>
+<section id="album" class="panel">
+  <span class="stk lg top" aria-hidden="true"><img src="st_camara.webp" alt=""></span><h2><span data-fr="Votre regard">Su mirada</span></h2>
+  <p class="intro"><span data-fr="Vous voyez le mariage sous des angles que nous ne verrons pas. Partagez ici vos photos de la journée.">Ustedes ven la boda desde ángulos que nosotros no. Compartan aquí sus fotos del día.</span></p>
+  <div class="polas" id="polas"></div>
+  <div class="centro"><label class="btn lg" for="fotos"><span data-fr="Ajouter mes photos">Subir mis fotos</span></label><input type="file" id="fotos" accept="image/*" multiple hidden></div>
+  <p class="nota"><span data-fr="Pour l’instant, les photos ne s’affichent que sur votre téléphone&amp;nbsp;; elles seront enregistrées dans le dossier Drive dès qu’il sera prêt">Por ahora las fotos solo se ven en tu teléfono; se guardarán en la carpeta de Drive cuando la confirmemos</span></p>
+</section>
+
+<div class="hueco chico"></div>
+
+<!-- 4b · SU MIRADA: CLIPS -->
+<style>
+.clip{display:block;position:relative;width:min(78%,300px);aspect-ratio:4/5;margin:0 auto 6px;border-radius:30px;overflow:hidden;cursor:pointer;background:linear-gradient(160deg,rgba(103,114,147,.78),rgba(110,140,178,.6) 55%,rgba(140,176,196,.66))!important;transition:transform .25s ease}
+.clip:active{transform:scale(.98)}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip .cta{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;color:#fff;font:17px "IM Fell English SC",serif;letter-spacing:.05em;text-shadow:0 1px 3px rgba(30,36,60,.4)}
+.clip .cta i{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.28);border:1.5px solid rgba(255,255,255,.85);box-shadow:inset 0 2px 1.5px rgba(255,255,255,.9),0 6px 16px rgba(30,36,60,.25)}
+.clip .cta i::after{content:"";border-left:20px solid #fff;border-block:12px solid transparent;margin-left:6px}
+.clip .cuantos{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;padding:6px 14px;border-radius:18px;color:var(--montana-d);font:14px "IM Fell English",serif}
+.clip.con .cta{display:none}
+.err{color:#8e3f4b;font-size:14px;text-align:center;min-height:1em;margin:10px 0 0}
+</style>
+<section id="clips" class="panel">
+  <h2><span data-fr="Vos vidéos">Sus clips</span></h2>
+  <p class="intro"><span data-fr="Un toast, un pas de danse, une accolade&amp;nbsp;: partagez vos vidéos de la journée, de 30 secondes maximum.">Un brindis, un paso de baile, un abrazo: compartan sus videos del día, de hasta 30 segundos.</span></p>
+  <label class="clip lg" for="vids" id="clip"><video id="clipv" muted loop playsinline></video><span class="cta"><i></i><span data-fr="Touchez pour ajouter votre vidéo">Toca para subir tu clip</span></span><span class="cuantos lg" id="cuantos" hidden></span></label>
+  <input type="file" id="vids" accept="video/*" multiple hidden>
+  <p class="err" id="avisoclip" aria-live="polite"></p>
+  <p class="nota"><span data-fr="Pour l’instant, les vidéos ne s’affichent que sur votre téléphone&amp;nbsp;; elles seront enregistrées dans le dossier Drive dès qu’il sera prêt">Por ahora los clips solo se ven en tu teléfono; se guardarán en la carpeta de Drive cuando la confirmemos</span></p>
+</section>
+
+<div class="hueco"></div>
+
+<!-- 5 · REGALOS -->
+<section id="regalos" class="panel" style="text-align:center">
+  <h2><span data-fr="Cadeaux">Regalos</span></h2>
+  <p class="intro"><span data-fr="Votre présence est notre plus beau cadeau. Si vous souhaitez nous faire un présent&amp;nbsp;:">Su presencia es lo más importante. Si desean tener un detalle con nosotros:</span></p>
+  <div class="lugar lg" style="margin:0 auto;max-width:340px;position:relative"><h3><span data-fr="Urne à enveloppes">Lluvia de sobres</span><img class="die" src="st_regalo_die.webp" alt="" aria-hidden="true"></h3><p style="margin:4px 0 0"><span data-fr="Une urne sera à disposition le jour du mariage">Habrá un buzón el día del evento</span></p></div>
+</section>
+
+<div class="hueco"></div>
+
+<!-- 6 · LOS ESPERAMOS (cierre): el paisaje vuelve a quedar despejado -->
+<style>
+#cierre{text-align:center}
+#cierre .btn{margin-top:4px}
+#cierre p{margin:0 0 8px;font-style:italic}
+.fin{height:58vh;height:58svh}
+</style>
+<section id="cierre" class="panel">
+  <span class="stk lg top" aria-hidden="true"><img src="st_ave.webp" alt=""></span><h2><span data-fr="Nous vous attendons&amp;nbsp;!">¡Los esperamos!</span></h2>
+  <p><span data-fr="Avec tendresse,">Con cariño,</span> Gabriela &amp; Baptiste</p>
+  <p style="margin-top:14px"><span data-fr="Une question&amp;nbsp;? Écrivez-nous directement">¿Tienes alguna duda? Escríbenos directo</span></p>
+  <a class="btn lg tinta" id="wa2" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-fr="Questions par WhatsApp">Dudas por WhatsApp</span></a>
+</section>
+<div class="fin"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js"></script>
+<script>
+{
+  const b=document.body,$=i=>document.getElementById(i);
+  try{history.scrollRestoration='manual'}catch(_){} scrollTo(0,0); document.documentElement.style.overflow='hidden';
+  // Sobre
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let busy=false;
+  const abrir=()=>{if(busy)return;busy=true;
+    prepAudio();setTimeout(sonar,450); /* fade 2 s antes de los pétalos (los pétalos salen a 2.45 s) */
+    const fin=()=>{b.classList.add('s4');window.lluviaPetalos&&window.lluviaPetalos();b.classList.remove('cerrado');document.documentElement.style.overflow='';$('sobre').setAttribute('aria-hidden','true')};
+    if(reduce){b.classList.add('s1','s2','s3');fin();return}
+    b.classList.add('s1');setTimeout(()=>b.classList.add('s2'),350);setTimeout(()=>b.classList.add('s3'),1150);setTimeout(fin,2450);setTimeout(()=>$('sobre').style.display='none',4200)};
+  // Música: arranca en silencio al tocar el sello y entra con fade justo cuando salen las flores
+  const VOL=.4,FADE=4.5; /* entra con los pétalos y termina de subir cuando ya se ven los novios */let ac=null,g=null,quieto=false;
+  const prepAudio=()=>{const a=$('audio');
+    try{const C=window.AudioContext||window.webkitAudioContext;if(C&&!ac){ac=new C();g=ac.createGain();g.gain.value=0;ac.createMediaElementSource(a).connect(g).connect(ac.destination)}ac&&ac.resume()}catch(_){ac=null}
+    if(!ac)a.volume=0;a.play().catch(()=>{})};
+  const sonar=()=>{const a=$('audio');if(quieto)return;try{a.currentTime=0}catch(_){}
+    if(ac){const t=ac.currentTime,cur=new Float32Array(60).map((_,i)=>VOL*Math.pow(i/59,2.2));g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(0,t);g.gain.setValueCurveAtTime(cur,t+.05,FADE)}
+    else{a.volume=0;const t0=performance.now(),iv=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/(FADE*1e3));a.volume=VOL*Math.pow(k,2.2);if(k>=1)clearInterval(iv)},80)}
+    a.play().then(()=>$('musica').classList.add('on')).catch(()=>{})};
+  $('seal').addEventListener('click',abrir);
+  // Música: botón para pausar / volver a poner
+  $('musica').addEventListener('click',()=>{const a=$('audio');if(!a.src){$('musica').title=document.documentElement.lang==='fr'?'Musique à venir':'Aún no hay canción cargada';return}
+    if(a.paused){quieto=false;if(ac){ac.resume();g.gain.value=VOL}else a.volume=VOL;a.play().then(()=>$('musica').classList.add('on')).catch(()=>{})}else{quieto=true;a.pause();$('musica').classList.remove('on')}});
+  // Cuenta regresiva (fecha de ejemplo)
+  const boda=new Date(Date.UTC(2027,5,3,13,0)); /* 3 de junio de 2027, 15:00 hora de Francia (ceremonia) */ const p2=n=>String(n).padStart(2,'0');
+  const tic=()=>{let t=Math.max(0,boda-new Date());const d=Math.floor(t/864e5);t%=864e5;
+    $('cd-d').textContent=d;$('cd-h').textContent=p2(Math.floor(t/36e5));$('cd-m').textContent=p2(Math.floor(t%36e5/6e4));$('cd-s').textContent=p2(Math.floor(t%6e4/1e3))};
+  tic();setInterval(tic,1000);
+  // Polaroids de muestra con colores del paisaje
+  const cols=['#9BBDC9','#C2CB8F','#D9A3AE','#8488AF','#E9C85C','#899F75'];
+  $('polas').innerHTML=cols.map((c,i)=>`<div class="lg" style="--r:${[-3,2,-1.5,2.5,-2,1][i]}deg;--c:${c}77"><i></i></div>`).join('');
+  // Itinerario
+  const FR=()=>document.documentElement.lang==='fr';
+  const it=[['15:00','Ceremonia','Cérémonie','anillos'],['19:00','Recepción','Réception','copas'],['21:00','Cena','Dîner','cubiertos'],['22:30','Baile y fiesta','Soirée dansante','baile']];
+  const pintaIt=()=>$('itin').innerHTML=it.map(([h,es,fr,k],n)=>[h,FR()?fr:es,k]).map(([h,t,k],n)=>`<li><b>${h}</b><img class="mini${k==='baile'?' grande':''}" src="st_${k}_die.webp" alt="" style="--g:${n%2?7:-7}deg"><span>${t}</span></li>`).join('');
+  // Confirmación de asistencia → WhatsApp
+  const tel=''; // número de los novios con lada, ej. 5214421234567 (se usa en ambos botones)
+  const ponWa2=()=>$('wa2').href=`https://wa.me/${tel}?text=${encodeURIComponent(FR()?'Bonjour Gabriela et Baptiste, j’ai une question sur le mariage :':'Hola Gabriela y Baptiste, tengo una duda sobre la boda:')}`;
+  pintaIt();ponWa2();addEventListener('idioma',()=>{pintaIt();ponWa2();$('err').textContent='';$('avisoclip').textContent=''});
+  const asiste=()=>$('si').checked;
+  const pers=()=>{$('lblpers').style.display=asiste()?'':'none'};
+  $('si').addEventListener('change',pers);$('no').addEventListener('change',pers);
+  $('formrsvp').addEventListener('submit',e=>{e.preventDefault();
+    const n=$('nombre').value.trim();if(!n){$('err').textContent=FR()?'Indiquez votre nom pour confirmer.':'Escribe tu nombre para confirmar.';$('nombre').focus();return}$('err').textContent='';
+    const p=+$('personas').value,m=$('mensaje').value.trim();
+    let t=FR()?(asiste()?`Bonjour, c’est ${n}. Je confirme ma présence au mariage de Gabriela et Baptiste : ${p} ${p>1?'personnes':'personne'}.`:`Bonjour, c’est ${n}. Malheureusement, je ne pourrai pas assister au mariage de Gabriela et Baptiste.`)
+      :(asiste()?`Hola, soy ${n}. Confirmo mi asistencia a la boda de Gabriela y Baptiste: ${p} ${p>1?'personas':'persona'}.`:`Hola, soy ${n}. Lamentablemente no podré asistir a la boda de Gabriela y Baptiste.`);
+    if(m)t+=FR()?`\n\nMessage : ${m}`:`\n\nMensaje: ${m}`;
+    const a=document.createElement('a');a.href=`https://wa.me/${tel}?text=${encodeURIComponent(t)}`;a.target='_blank';a.rel='noopener';a.click()});
+  // Fotos de invitados en formato polaroid (vista previa local)
+  $('fotos').addEventListener('change',e=>{const box=$('polas');
+    for(const f of e.target.files){if(!f.type.startsWith('image/'))continue;
+      const d=document.createElement('div');d.className='nueva lg';d.style.setProperty('--r',(Math.random()*6-3).toFixed(1)+'deg');
+      const i=document.createElement('i');i.style.backgroundImage=`url(${URL.createObjectURL(f)})`;
+      const s=document.createElement('span');s.textContent='Tu foto';d.append(i,s);box.prepend(d);[...box.querySelectorAll(':scope>div:not(.nueva)')].pop()?.remove()}
+    e.target.value=''});
+  // Clip: un solo recuadro; lo que eliges se sube y se reproduce ahí (vista previa local, máximo 30 s)
+  let nclips=0;
+  $('vids').addEventListener('change',e=>{const fs=[...e.target.files].filter(f=>f.type.startsWith('video/'));e.target.value='';const largos=[];let hechos=0;
+    fs.forEach(f=>{const url=URL.createObjectURL(f),t=document.createElement('video');t.preload='metadata';t.src=url;
+      t.onloadedmetadata=()=>{hechos++;if(t.duration>30.5){largos.push(f.name);URL.revokeObjectURL(url)}else{nclips++;const v=$('clipv');v.src=url;v.play().catch(()=>{});$('clip').classList.add('con');const c=$('cuantos');c.hidden=false;c.textContent=nclips>1?`${nclips} clips · toca para agregar más`:'Tu clip · toca para agregar más'}
+        if(hechos===fs.length)$('avisoclip').textContent=largos.length?(FR()?`${largos.length>1?'Ces vidéos durent':'Cette vidéo dure'} plus de 30 secondes : ${largos.join(', ')}. Raccourcissez-la depuis votre galerie et ajoutez-la à nouveau.`:`${largos.length>1?'Estos clips duran':'Este clip dura'} más de 30 segundos: ${largos.join(', ')}. Recórtalo desde tu galería y vuelve a subirlo.`):''}})});
+  // ===== Movimiento con el scroll (a partir de «Nosotros») =====
+  const l1=$('l1'),l2=$('l2'),nov=$('nov'),glow=$('glow'),cv=$('petalos'),cx=cv.getContext('2d'),nos=$('nosotros'),hoja=$('hoja');
+  const clamp=v=>Math.max(0,Math.min(1,v)),ease=t=>t*t*(3-2*t);
+  let ini=0,fin=1,p=0,last=scrollY,vel=0,W=0,H=0,dpr=1;
+  const medir=()=>{ini=nos.offsetTop-innerHeight*.85;fin=Math.max(ini+1,document.documentElement.scrollHeight-innerHeight);
+    const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=cv.width=r.width*dpr;H=cv.height=r.height*dpr;trazar()};
+  // Pétalos en acuarela (colores del paisaje)
+  // Pétalos, hojas y flores de acuarela que caen girando
+  const spr=(n,t)=>{const i=new Image();i.src=`flores/${n}.webp`;i.t=t;return i};
+  // Solo pétalos de 5 flores del paisaje, repartidos por toda la escena y en turno para que siempre se vean distintos
+  const fam={cosmos:['petalo1','petalo2','petalo3'],margarita:['petalo4','petalo5'],lavanda:['petalo6','petalo7'],lupino:['lupino1','lupino2'],amarillo:['amarillo1','amarillo2']};
+  const sprs={};for(const k in fam)sprs[k]=fam[k].map(n=>spr(n,0));
+  /* En celular (<600 px de ancho) los pétalos se dibujan al 60 %: el paisaje se escala por la altura y salían muy grandes */
+  /* Largo del pétalo medido en el paisaje (px de bg.webp, 1260 px de ancho): primer plano / plano medio */
+  const largo={cosmos:[50,32],margarita:[44,32],lavanda:[26,20],lupino:[26,20],amarillo:[28,21]}; /* ≈1.3× la medida exacta para que se distingan detrás de la neblina */
+  const alfa={cosmos:.55,margarita:.95,lavanda:.6,lupino:.6,amarillo:.6};
+  const N=8,mezcla=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+  let bolsa=[];const sigFam=()=>{if(!bolsa.length)bolsa=mezcla(['margarita','margarita','margarita','margarita','margarita','cosmos','lavanda','lupino','amarillo','margarita']); /* boda de margaritas: 6 de cada 10 pétalos son blancos */return bolsa.pop()};
+  const columnas=mezcla([...Array(N).keys()]),filas=mezcla([...Array(N).keys()]);
+  const nuevo=(q,arriba)=>{const f=sigFam();q.f=f;q.x=Math.min(.95,Math.max(.05,(q.col+.15+Math.random()*.7)/N));q.y=arriba?-.04-Math.random()*.18:(q.fila+Math.random()*.8)/N;q.im=sprs[f][Math.random()*sprs[f].length|0];q.cerca=Math.random()<.3;q.s=.88+Math.random()*.24;q.r=Math.random()*6.3;q.vr=(Math.random()-.5)*.02;q.vy=(q.cerca?1.3:.85)*(.0005+Math.random()*.0002);q.sw=Math.random()*6.3;q.fl=Math.random()*6.3;return q};
+  const pet=[...Array(N).keys()].map(i=>nuevo({col:columnas[i],fila:filas[i]},false));
+  const dibPet=(a,solo)=>{cx.clearRect(0,0,W,H);if(a<.01)return;
+    for(const q of solo?[]:pet){q.y+=q.vy+vel*.00004;q.sw+=.018;q.fl+=.035;q.r+=q.vr+vel*.0003;q.x+=Math.sin(q.sw)*.0009;
+      if(q.y>1.06)nuevo(q,true); if(q.y<-.6)q.y=1.05;
+      const im=q.im;if(!im.complete||!im.naturalWidth)continue;
+      const esc=Math.max(W/1260,H/1785)*(W/dpr<600?.6:1),zoom=q.cerca?1+.55*ease(p):1+.14*ease(p),hh=largo[q.f][q.cerca?0:1]*esc*zoom*q.s,ww=hh*im.naturalWidth/im.naturalHeight;
+      cx.save();cx.translate(q.x*W,q.y*H);cx.rotate(q.r);cx.scale(Math.max(.25,Math.abs(Math.cos(q.fl))),1);cx.globalAlpha=a*alfa[q.f]*(q.cerca?1:.85);if(q.cerca)cx.filter='blur('+(dpr*.8).toFixed(1)+'px)';if(q.f==='margarita'){cx.shadowColor='rgba(78,88,120,.45)';cx.shadowBlur=3.5*dpr;cx.shadowOffsetY=1*dpr}else if(q.f==='lavanda'){cx.shadowColor='rgba(70,80,120,.3)';cx.shadowBlur=2*dpr}
+      cx.drawImage(im,-ww/2,-hh/2,ww,hh);cx.restore()}
+    /* ráfaga del sobre: los pétalos salen del centro, se abren y caen girando */
+    const ahora=performance.now(),esc2=Math.max(W/1260,H/1785)*(W/dpr<600?.6:1);
+    for(const q of rafaga){if(q.t0>0){q.t0-=16;continue}
+      q.vy+=.00016;q.vx*=.985;q.vy*=.985;q.x+=q.vx+Math.sin(q.sw)*.0008;q.y+=q.vy;q.sw+=.03;q.fl+=.06;q.r+=q.vr;
+      const im=q.im;if(!im.complete||!im.naturalWidth||q.y>1.1)continue;
+      const vida=Math.min(1,(lluvia-ahora)/1500),hh=largo[q.f][0]*esc2*1.45*q.s,ww=hh*im.naturalWidth/im.naturalHeight;
+      cx.save();cx.translate(q.x*W,q.y*H);cx.rotate(q.r);cx.scale(Math.max(.25,Math.abs(Math.cos(q.fl))),1);cx.globalAlpha=Math.max(0,vida)*alfa[q.f];
+      if(q.f==='margarita'){cx.shadowColor='rgba(78,88,120,.45)';cx.shadowBlur=3.5*dpr;cx.shadowOffsetY=1*dpr}
+      cx.drawImage(im,-ww/2,-hh/2,ww,hh);cx.restore()}
+    if(rafaga.length&&ahora>lluvia)rafaga=[]};
+  // Recorrido invisible del ramo: empieza en «Nosotros» y zigzaguea por toda la invitación
+  const trazar=()=>{const sv=$('sendero'),ruta=$('ruta');const h=hoja.scrollHeight,w=hoja.clientWidth;sv.setAttribute('height',h);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);
+    const secs=[...hoja.querySelectorAll('section')].slice(1),hr=hoja.getBoundingClientRect(),tr=secs[0].querySelector('h2').getBoundingClientRect();
+    /* inicio: justo a la derecha del título «Nosotros», donde estaba el ramo */
+    let x=tr.right-hr.left+24,y=tr.top-hr.top+tr.height*.75,d=`M${x} ${y}`,lado=1;inicioY=y;
+    for(const s of secs){const y2=s.offsetTop+s.offsetHeight*.5,x2=lado?w-26:26;d+=` C${x} ${(y+y2)/2} ${x2} ${(y+y2)/2} ${x2} ${y2}`;x=x2;y=y2;lado^=1;
+      const y3=s.offsetTop+s.offsetHeight+30,x3=w*.5;d+=` C${x} ${(y+y3)/2} ${x3} ${y3-60} ${x3} ${y3}`;x=x3;y=y3}
+    ruta.setAttribute('d',d);rutaL=ruta.getTotalLength()};
+  let rutaL=0,inicioY=0,fa=0,lluvia=0;
+  /* al abrir el sobre: lluvia de pétalos sobre la portada durante unos segundos */
+  window.lluviaPetalos=()=>{lluvia=performance.now()+7000;rafaga=[...Array(34)].map((_,i)=>{const f=sigFam(),an=-Math.PI/2+(Math.random()-.5)*2.6,v=.006+Math.random()*.011;
+    return {f,im:sprs[f][Math.random()*sprs[f].length|0],x:.5+(Math.random()-.5)*.25,y:.55,vx:Math.cos(an)*v*.75,vy:Math.sin(an)*v,r:Math.random()*6.3,vr:(Math.random()-.5)*.12,fl:Math.random()*6.3,sw:Math.random()*6.3,s:.9+Math.random()*.5,t0:i*18}})};
+  let rafaga=[];
+
+  const frame=()=>{const t=clamp((scrollY-ini)/(fin-ini));vel=vel*.9+(scrollY-last)*.1;last=scrollY;p+=(t-p)*(reduce?1:.08);const e=ease(p);
+    if(!reduce){l1.style.transform=`translate3d(0,${-e*1.5}%,0) scale(${1+.14*e})`;l2.style.transform=`scale(${1+.55*e})`;nov.style.transform=`scale(${1+.4*e})`;}
+    glow.style.opacity=(e*.55).toFixed(3);
+    if(rutaL){const ruta=$('ruta'),pr=clamp((scrollY+innerHeight*.5-inicioY)/(hoja.scrollHeight-inicioY-innerHeight*.45)),pt=ruta.getPointAtLength(rutaL*pr),pu=$('punta'),sw=Math.sin(performance.now()/800)*6+vel*.12;
+      /* tramo final: el ramo vuela al ramo de la novia y se desvanece */
+      const t=ease(clamp((pr-.86)/.13));let X=pt.x,Y=pt.y,k=1;
+      if(t>0){const r=nov.querySelector('img').getBoundingClientRect(),hr=hoja.getBoundingClientRect(),tx=r.left+r.width*.25-hr.left,ty=r.top+r.height*.42-hr.top;X+=(tx-X)*t;Y+=(ty-Y)*t;k=1-.55*t}
+      pu.setAttribute('x',X-21);pu.setAttribute('y',Y-56);pu.setAttribute('transform',`rotate(${(sw*(1-t)).toFixed(2)} ${X} ${Y}) translate(${X} ${Y}) scale(${k}) translate(${-X} ${-Y})`);pu.style.opacity=b.classList.contains('s4')&&scrollY+innerHeight>inicioY+80?(.8*(1-t)).toFixed(3):0}
+    /* pétalos solo entre «Su mirada» y el final de «Regalos»; se desvanecen suavemente al salir */
+    const rg=$('regalos'),desde=$('album').offsetTop-innerHeight*.6,hasta=rg.offsetTop+rg.offsetHeight-innerHeight*.35,llov=performance.now()<lluvia,act=b.classList.contains('s4')&&(llov||scrollY>desde&&scrollY<hasta),soloRafaga=llov&&!(scrollY>desde&&scrollY<hasta);fa+=((act?1:0)-fa)*.04;cv.classList.toggle('on',fa>.01);dibPet(reduce?0:fa,soloRafaga);
+
+    requestAnimationFrame(frame)};
+  addEventListener('resize',medir);addEventListener('load',medir);document.fonts?.ready.then(medir);medir();requestAnimationFrame(frame);
+  // Apariciones escalonadas
+  document.querySelectorAll('.panel').forEach(pn=>[...pn.children].filter(c=>!c.classList.contains('stk')&&!c.classList.contains('oxst')).forEach((c,i)=>{c.dataset.r='';c.style.setProperty('--d',(i*.09)+'s')}));
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -12% 0px'});
+  document.querySelectorAll('[data-r],.oxst,.stk.top').forEach(el=>io.observe(el));
+  /* Oxford aparece poco a poco conforme se hace scroll */
+  document.querySelectorAll('.oxst').forEach((ox,i)=>{ox.classList.add('scroll');const rot=ox.classList.contains('pel')?6:-5,f=()=>{const r=ox.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight-r.top+i*30)/(innerHeight*.6)));ox.style.opacity=(p*.95).toFixed(3);ox.style.transform=`translateY(${((1-p)*26).toFixed(1)}px) rotate(${rot}deg) scale(${(.82+.18*p).toFixed(3)})`};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})
+  if(reduce)document.querySelectorAll('[data-r]').forEach(el=>el.classList.add('in'));
+  // Scroll suave con inercia en escritorio (en celular se respeta el scroll nativo)
+  if(window.Lenis&&!reduce){const lenis=new Lenis({lerp:.09,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+}
+</script>
+<script>
+/* Idioma: una sola liga. ES por omisión; FR con ?l=fr, #fr, si el invitado ya lo eligió, o si su teléfono está en francés */
+{
+  const H=document.documentElement, ATR=['alt','aria-label','placeholder','title'];
+  const els=[...document.querySelectorAll('[data-fr]')], aels=ATR.flatMap(a=>[...document.querySelectorAll('[data-fr-'+a+']')].map(e=>[e,a,e.getAttribute(a),e.getAttribute('data-fr-'+a)]));
+  els.forEach(e=>e.dataset.es=e.innerHTML);
+  const poner=(l,anim)=>{
+    const ok=()=>{H.lang=l;const f=l==='fr';
+      els.forEach(e=>e.innerHTML=f?e.dataset.fr:e.dataset.es);
+      aels.forEach(([e,a,es,fr])=>e.setAttribute(a,f?fr:es));
+      document.querySelectorAll('.idioma button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+      try{localStorage.setItem('gyb-idioma',l)}catch(_){}
+      dispatchEvent(new Event('idioma'));dispatchEvent(new Event('resize'))};
+    if(!anim)return ok();
+    document.body.classList.add('cambiando');setTimeout(()=>{ok();requestAnimationFrame(()=>document.body.classList.remove('cambiando'))},250)};
+  let l='es';const q=new URLSearchParams(location.search).get('l')||location.hash.slice(1);
+  try{l=/^(es|fr)$/.test(q)?q:(localStorage.getItem('gyb-idioma')||((navigator.language||'').toLowerCase().startsWith('fr')?'fr':'es'))}catch(_){}
+  if(l==='fr')poner('fr',false);
+  document.querySelectorAll('.idioma button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.l!==H.lang)poner(b.dataset.l,true)}));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
