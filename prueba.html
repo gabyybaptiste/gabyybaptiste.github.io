@@ -268,7 +268,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 .form textarea{min-height:84px;resize:vertical}
 .opc{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;padding:0;margin:0}
 .opc legend{font-size:15px;color:var(--montana-d);margin-bottom:4px}
-.opc input{position:absolute;opacity:0}
+.opc input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none;clip-path:inset(50%)} /* invisible y sin tapar los botones: antes el de 'No' quedaba encima del de 'Sí' */
 .opc label{display:grid;place-items:center;min-height:48px;border-radius:26px;cursor:pointer;font:15px "IM Fell English SC",serif;letter-spacing:.04em;color:var(--montana-d);text-shadow:none!important}
 .opc input:checked+label{background:linear-gradient(160deg,rgba(103,114,147,.72),rgba(78,88,120,.55));color:#fff;border-color:rgba(255,255,255,.6)}
 .opc input:focus-visible+label{outline:2px solid var(--montana);outline-offset:3px}
