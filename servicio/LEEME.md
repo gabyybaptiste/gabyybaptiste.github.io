@@ -1,19 +1,19 @@
 # Servicio de la invitación (Google Apps Script)
 
 Guarda las confirmaciones en una hoja de Google y recibe las fotos y clips de los invitados en Drive,
-dentro de la cuenta de Google **de la boda**.
+dentro de la cuenta de Google **de Gaby** (la novia): ahí quedan la hoja, las fotos, los clips y le llegan los avisos por correo.
 
-## Instalación (una sola vez, en la cuenta de la boda)
+## Instalación (una sola vez, en la cuenta de Google de Gaby)
 
-1. Con la sesión de la cuenta de la boda abierta: https://script.google.com/create
+1. Con la sesión de Gaby abierta (navegador de la app de Claude en la Mac de Dario): https://script.google.com/create
 2. Nombre del proyecto: `Servicio invitación Gabriela y Baptiste`.
 3. Reemplazar todo el contenido de `Código.gs` por `servicio/Codigo.gs` y guardar.
-4. Ejecutar la función **configurar** → autorizar (Revisar permisos → cuenta de la boda →
+4. Ejecutar la función **configurar** → autorizar (Revisar permisos → cuenta de Gaby →
    Configuración avanzada → Ir a … (no seguro) → Permitir).
    Crea en Drive: carpeta «Boda Gabriela & Baptiste» con «Fotos de invitados», «Clips de invitados»
    y la hoja «Confirmaciones · Boda Gabriela & Baptiste».
 5. Implementar → Nueva implementación → tipo **Aplicación web**
-   - Ejecutar como: **Yo** (cuenta de la boda)
+   - Ejecutar como: **Yo** (cuenta de Gaby)
    - Quién tiene acceso: **Cualquier usuario**
    Copiar la URL que termina en `/exec`.
 6. En `index.html` y `prueba.html`: `const API='';` → `const API='<URL /exec>';`
