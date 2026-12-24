@@ -429,7 +429,7 @@ button.btn[disabled]{opacity:.6;pointer-events:none}
   const it=[['15:00','Ceremonia','Cérémonie','anillos'],['19:00','Recepción','Réception','copas'],['21:00','Cena','Dîner','cubiertos'],['22:30','Baile y fiesta','Soirée dansante','baile']];
   const pintaIt=()=>$('itin').innerHTML=it.map(([h,es,fr,k],n)=>[h,FR()?fr:es,k]).map(([h,t,k],n)=>`<li><b>${h}</b><img class="mini${k==='baile'?' grande':''}" src="st_${k}_die.webp" alt="" style="--g:${n%2?7:-7}deg"><span>${t}</span></li>`).join('');
   // Confirmación de asistencia → WhatsApp
-  const telES='524421341703',telFR=''; // WhatsApp para confirmaciones: español → Gaby (+52 442 134 1703); francés → pendiente (mientras, también Gaby)
+  const telES='524421341703',telFR='33650095717'; // WhatsApp del botón de dudas: español → Gaby (+52 442 134 1703); francés → Baptiste (+33 6 50 09 57 17)
   const tel=()=>FR()&&telFR?telFR:telES;
   const API=''; // URL del servicio de Google (Apps Script) de la cuenta de la boda. Vacío = confirmar por WhatsApp y fotos solo en el teléfono
   if(API)b.classList.add('api');
