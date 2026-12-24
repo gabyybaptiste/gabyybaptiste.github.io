@@ -256,6 +256,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 #rsvp h2{font-size:calc(var(--w)*.108);white-space:nowrap}
 #cuando{padding-bottom:40px}#rsvp{padding-top:40px}
 #rsvp [hidden]{display:none!important}
+#rsvp.listo .favor,#rsvp.listo h2{display:none} /* ya confirmó: solo queda el gracias */
 body:not(.api) .con-api,body.api .sin-api{display:none!important}
 .estado{font-size:14px;text-align:center;color:var(--montana-d);min-height:1em;margin:8px 0 0}
 button.btn[disabled]{opacity:.6;pointer-events:none}
@@ -459,7 +460,7 @@ button.btn[disabled]{opacity:.6;pointer-events:none}
       catch(_){$('err').innerHTML=(FR()?'Impossible d’envoyer votre réponse. Réessayez ou ':'No se pudo enviar tu respuesta. Intenta de nuevo o ')+`<a href="https://wa.me/${tel()}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${FR()?'confirmez par WhatsApp':'confirma por WhatsApp'}</a>.`}
       finally{bt.disabled=false}return}
     gracias(true)}); /* sin servicio conectado todavía: la respuesta no se guarda (ver servicio/LEEME.md) */
-  const gracias=(on,ini)=>{if(on&&!ini){window.lluviaPetalos&&window.lluviaPetalos();$('rsvp').scrollIntoView({behavior:'smooth',block:'center'})}$('formrsvp').hidden=on;$('rsvpintro').hidden=on;$('gracias').hidden=!on;try{on?localStorage.setItem('gyb-rsvp','1'):localStorage.removeItem('gyb-rsvp')}catch(_){}};
+  const gracias=(on,ini)=>{if(on&&!ini){window.lluviaPetalos&&window.lluviaPetalos();$('rsvp').scrollIntoView({behavior:'smooth',block:'center'})}$('rsvp').classList.toggle('listo',on);$('formrsvp').hidden=on;$('rsvpintro').hidden=on;$('gracias').hidden=!on;try{on?localStorage.setItem('gyb-rsvp','1'):localStorage.removeItem('gyb-rsvp')}catch(_){}};
   $('otravez').addEventListener('click',e=>{e.preventDefault();gracias(false);$('nombre').focus()});
   try{if(new URLSearchParams(location.search).has('prueba')){localStorage.removeItem('gyb-rsvp');localStorage.removeItem('gyb-nombre')} /* ?prueba = empezar de cero, para probar */
     else if(localStorage.getItem('gyb-rsvp'))gracias(true,true)}catch(_){}
