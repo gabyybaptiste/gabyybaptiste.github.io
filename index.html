@@ -486,7 +486,7 @@ button.btn[disabled]{opacity:.6;pointer-events:none}
     e.target.value='';
     subeVarios(sel,$('estfotos'),true,(k,ok)=>{const[d,s]=nodos[k];d.classList.remove('subiendo');d.classList.toggle('mal',!ok);s.textContent=ok?(FR()?'✓ Envoyée':'✓ Enviada'):(FR()?'Non envoyée':'No se envió')})
       .then(({bien,mal})=>{if(!bien||mal)return; /* si alguna falló, se queda a la vista */
-        setTimeout(()=>{if(mia!==tanda)return;box.classList.add('fuera');setTimeout(()=>{if(mia!==tanda)return;box.querySelectorAll('.nueva i').forEach(i=>{const u=i.style.backgroundImage.match(/blob:[^"')]+/);u&&URL.revokeObjectURL(u[0])});box.innerHTML=polas0;box.classList.remove('fuera')},450)},3500)})});
+        setTimeout(()=>{if(mia!==tanda)return;box.classList.add('fuera');setTimeout(()=>{if(mia!==tanda)return;box.querySelectorAll('.nueva i').forEach(i=>{const u=i.style.backgroundImage.match(/blob:[^"')]+/);u&&URL.revokeObjectURL(u[0])});box.innerHTML=polas0;box.classList.remove('fuera')},450)},2550)})}); /* 2.55 s + 0.45 s de desvanecido = 3 s */
   // Clip: un solo recuadro; lo que eliges se sube y se reproduce ahí (vista previa local, máximo 30 s)
   let nclips=0;
   $('vids').addEventListener('change',e=>{const fs=[...e.target.files].filter(f=>f.type.startsWith('video/'));e.target.value='';const largos=[],buenos=[];let hechos=0;
