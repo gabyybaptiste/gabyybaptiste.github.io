@@ -330,6 +330,7 @@ button.btn[disabled]{opacity:.6;pointer-events:none}
 .polas div i{display:block;aspect-ratio:1;border-radius:4px;background:var(--c) center/cover;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 2px 6px rgba(46,58,90,.12)}
 .polas div span{display:block;font:15px/1 "Mea Culpa",cursive;text-align:center;margin:6px 0 -14px;color:var(--tinta)}
 .polas div.nueva{animation:cae .7s cubic-bezier(.2,.8,.3,1.2) both}
+.polas{transition:opacity .45s}.polas.fuera{opacity:0}
 .polas div.nueva i{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important} /* la foto completa, no una esquina */
 .polas div.subiendo i{opacity:.45;filter:grayscale(.4);transition:opacity .3s}
 .polas div.nueva span{font:13px/1 "IM Fell English SC",serif;letter-spacing:.05em;margin:8px 0 -14px;color:#3f63a3} /* estado legible y en azul */
@@ -476,13 +477,16 @@ button.btn[disabled]{opacity:.6;pointer-events:none}
   try{if(new URLSearchParams(location.search).has('prueba')){localStorage.removeItem('gyb-rsvp');localStorage.removeItem('gyb-nombre')} /* ?prueba = empezar de cero, para probar */
     else if(localStorage.getItem('gyb-rsvp'))gracias(true,true)}catch(_){}
   // Fotos de invitados en formato polaroid (vista previa local)
-  $('fotos').addEventListener('change',e=>{const box=$('polas'),sel=[...e.target.files].filter(f=>f.type.startsWith('image/')),nodos=[];
+  const polas0=$('polas').innerHTML;let tanda=0; // galería original, para regresar a ella después de enviar
+  $('fotos').addEventListener('change',e=>{const box=$('polas'),sel=[...e.target.files].filter(f=>f.type.startsWith('image/')),nodos=[],mia=++tanda;
     for(const f of sel){
       const d=document.createElement('div');d.className='nueva lg';d.style.setProperty('--r',(Math.random()*6-3).toFixed(1)+'deg');
       const i=document.createElement('i');i.style.backgroundImage=`url(${URL.createObjectURL(f)})`;
       const s=document.createElement('span');s.textContent=API?(FR()?'Envoi…':'Subiendo…'):(FR()?'Votre photo':'Tu foto');if(API)d.classList.add('subiendo');d.append(i,s);box.prepend(d);nodos.push([d,s]);[...box.querySelectorAll(':scope>div:not(.nueva)')].pop()?.remove()}
     e.target.value='';
-    subeVarios(sel,$('estfotos'),true,(k,ok)=>{const[d,s]=nodos[k];d.classList.remove('subiendo');d.classList.toggle('mal',!ok);s.textContent=ok?(FR()?'✓ Envoyée':'✓ Enviada'):(FR()?'Non envoyée':'No se envió')})});
+    subeVarios(sel,$('estfotos'),true,(k,ok)=>{const[d,s]=nodos[k];d.classList.remove('subiendo');d.classList.toggle('mal',!ok);s.textContent=ok?(FR()?'✓ Envoyée':'✓ Enviada'):(FR()?'Non envoyée':'No se envió')})
+      .then(({bien,mal})=>{if(!bien||mal)return; /* si alguna falló, se queda a la vista */
+        setTimeout(()=>{if(mia!==tanda)return;box.classList.add('fuera');setTimeout(()=>{if(mia!==tanda)return;box.querySelectorAll('.nueva i').forEach(i=>{const u=i.style.backgroundImage.match(/blob:[^"')]+/);u&&URL.revokeObjectURL(u[0])});box.innerHTML=polas0;box.classList.remove('fuera')},450)},3500)})});
   // Clip: un solo recuadro; lo que eliges se sube y se reproduce ahí (vista previa local, máximo 30 s)
   let nclips=0;
   $('vids').addEventListener('change',e=>{const fs=[...e.target.files].filter(f=>f.type.startsWith('video/'));e.target.value='';const largos=[],buenos=[];let hechos=0;
