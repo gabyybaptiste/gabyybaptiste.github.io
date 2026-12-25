@@ -330,6 +330,8 @@ button.btn[disabled]{opacity:.6;pointer-events:none}
 .polas div i{display:block;aspect-ratio:1;border-radius:4px;background:var(--c) center/cover;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 2px 6px rgba(46,58,90,.12)}
 .polas div span{display:block;font:15px/1 "Mea Culpa",cursive;text-align:center;margin:6px 0 -14px;color:var(--tinta)}
 .polas div.nueva{animation:cae .7s cubic-bezier(.2,.8,.3,1.2) both}
+.polas div.subiendo i{opacity:.45;filter:grayscale(.4);transition:opacity .3s}
+.polas div.mal span{color:#8e3f4b}
 @keyframes cae{from{opacity:0;transform:translateY(-20px) rotate(0)}}
 </style>
 <section id="album" class="panel">
@@ -353,12 +355,18 @@ button.btn[disabled]{opacity:.6;pointer-events:none}
 .clip .cta i::after{content:"";border-left:20px solid #fff;border-block:12px solid transparent;margin-left:6px}
 .clip .cuantos{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;padding:6px 14px;border-radius:18px;color:var(--montana-d);font:14px "IM Fell English",serif}
 .clip.con .cta{display:none}
+.clip .barra{position:absolute;left:0;bottom:0;height:5px;width:0;background:rgba(255,255,255,.95);box-shadow:0 0 8px rgba(255,255,255,.8);transition:width .25s}
+.clip.subiendo{pointer-events:none}
+.clip .ok{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:14px;color:#fff;text-align:center;background:rgba(78,88,120,.62);font:19px/1.3 "IM Fell English SC",serif;letter-spacing:.04em;padding:0 20px}
+.clip .ok b{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font:34px/1 system-ui,sans-serif;background:rgba(255,255,255,.28);border:1.5px solid #fff;box-shadow:inset 0 2px 1.5px rgba(255,255,255,.9)}
+.clip.listo .ok{display:grid;animation:gr .5s ease both}
+.clip.listo .cuantos,.clip.listo .barra{display:none}
 .err{color:#8e3f4b;font-size:14px;text-align:center;min-height:1em;margin:10px 0 0}
 </style>
 <section id="clips" class="panel">
   <h2><span data-fr="Vos vidéos">Sus clips</span></h2>
   <p class="intro"><span data-fr="Un toast, un pas de danse, une accolade&amp;nbsp;: partagez vos vidéos de la journée, de 30 secondes maximum.">Un brindis, un paso de baile, un abrazo: compartan sus videos del día, de hasta 30 segundos.</span></p>
-  <label class="clip lg" for="vids" id="clip"><video id="clipv" muted loop playsinline></video><span class="cta"><i></i><span data-fr="Touchez pour ajouter votre vidéo">Toca para subir tu clip</span></span><span class="cuantos lg" id="cuantos" hidden></span></label>
+  <label class="clip lg" for="vids" id="clip"><video id="clipv" muted loop playsinline></video><span class="cta"><i></i><span data-fr="Touchez pour ajouter votre vidéo">Toca para subir tu clip</span></span><span class="cuantos lg" id="cuantos" hidden></span><span class="barra" id="barra"></span><span class="ok"><b>✓</b><span data-fr="Vidéo envoyée&amp;nbsp;!&lt;br&gt;Merci">¡Clip enviado!<br>Gracias</span></span></label>
   <input type="file" id="vids" accept="video/*" multiple hidden>
   <p class="err" id="avisoclip" aria-live="polite"></p>
   <p class="estado" id="estclips" aria-live="polite"></p>
@@ -440,9 +448,9 @@ button.btn[disabled]{opacity:.6;pointer-events:none}
     const j=await (await fetch(API,{method:'POST',body:new URLSearchParams({accion:'subir',tipo:f.type,tam:String(f.size),nombre:f.name,quien:minombre()})})).json();if(!j.ok)throw 0;
     const x=new XMLHttpRequest();x.open('PUT',j.url);x.setRequestHeader('Content-Type',f.type);
     x.upload.onprogress=ev=>{if(ev.lengthComputable)avance(ev.loaded/ev.total)};x.onload=()=>res(x.status>=200&&x.status<300);x.onerror=()=>res(false);x.send(f)}catch(_){res(false)}});
-  const subeVarios=async(fs,el,esFoto)=>{if(!API||!fs.length)return;let bien=0,mal=0;
-    for(let i=0;i<fs.length;i++){const ok=await subeUno(fs[i],k=>{el.textContent=(FR()?`Envoi ${i+1} sur ${fs.length}… ${Math.round(k*100)} %`:`Subiendo ${i+1} de ${fs.length}… ${Math.round(k*100)} %`)});ok?bien++:mal++}
-    el.textContent=(bien?(FR()?`✓ ${bien} ${esFoto?(bien>1?'photos enregistrées':'photo enregistrée'):(bien>1?'vidéos enregistrées':'vidéo enregistrée')} dans l’album`:`✓ ${bien} ${esFoto?(bien>1?'fotos guardadas':'foto guardada'):(bien>1?'clips guardados':'clip guardado')} en el álbum`):'')+(mal?(FR()?` · ${mal} non envoyée(s), réessayez`:` · ${mal} no se pudo subir, inténtalo de nuevo`):'')};
+  const subeVarios=async(fs,el,esFoto,cada,avanza)=>{if(!API||!fs.length)return{bien:0,mal:0};let bien=0,mal=0;
+    for(let i=0;i<fs.length;i++){const ok=await subeUno(fs[i],k=>{avanza&&avanza((i+k)/fs.length);el.textContent=(FR()?`Envoi ${i+1} sur ${fs.length}… ${Math.round(k*100)} %`:`Subiendo ${i+1} de ${fs.length}… ${Math.round(k*100)} %`)});ok?bien++:mal++;cada&&cada(i,ok)}
+    el.textContent=(bien?(FR()?`✓ ${bien} ${esFoto?(bien>1?'photos enregistrées':'photo enregistrée'):(bien>1?'vidéos enregistrées':'vidéo enregistrée')} dans l’album`:`✓ ${bien} ${esFoto?(bien>1?'fotos guardadas':'foto guardada'):(bien>1?'clips guardados':'clip guardado')} en el álbum`):'')+(mal?(FR()?` · ${mal} non envoyée(s), réessayez`:` · ${mal} no se pudo subir, inténtalo de nuevo`):'')+(bien?(FR()?' · vous pouvez en ajouter d’autres':' · puedes subir más'):'');return{bien,mal}};
   const ponWa2=()=>$('wa2').href=`https://wa.me/${tel()}?text=${encodeURIComponent(FR()?'Bonjour Baptiste, j’ai une question sur le mariage :':'Hola Gabi, tengo una duda sobre la boda:')}`;
   pintaIt();ponWa2();addEventListener('idioma',()=>{pintaIt();ponWa2();$('err').textContent='';$('avisoclip').textContent=''});
   const asiste=()=>$('si').checked;
@@ -465,18 +473,22 @@ button.btn[disabled]{opacity:.6;pointer-events:none}
   try{if(new URLSearchParams(location.search).has('prueba')){localStorage.removeItem('gyb-rsvp');localStorage.removeItem('gyb-nombre')} /* ?prueba = empezar de cero, para probar */
     else if(localStorage.getItem('gyb-rsvp'))gracias(true,true)}catch(_){}
   // Fotos de invitados en formato polaroid (vista previa local)
-  $('fotos').addEventListener('change',e=>{const box=$('polas'),sel=[...e.target.files].filter(f=>f.type.startsWith('image/'));subeVarios(sel,$('estfotos'),true);
+  $('fotos').addEventListener('change',e=>{const box=$('polas'),sel=[...e.target.files].filter(f=>f.type.startsWith('image/')),nodos=[];
     for(const f of sel){
       const d=document.createElement('div');d.className='nueva lg';d.style.setProperty('--r',(Math.random()*6-3).toFixed(1)+'deg');
       const i=document.createElement('i');i.style.backgroundImage=`url(${URL.createObjectURL(f)})`;
-      const s=document.createElement('span');s.textContent='Tu foto';d.append(i,s);box.prepend(d);[...box.querySelectorAll(':scope>div:not(.nueva)')].pop()?.remove()}
-    e.target.value=''});
+      const s=document.createElement('span');s.textContent=API?(FR()?'Envoi…':'Subiendo…'):(FR()?'Votre photo':'Tu foto');if(API)d.classList.add('subiendo');d.append(i,s);box.prepend(d);nodos.push([d,s]);[...box.querySelectorAll(':scope>div:not(.nueva)')].pop()?.remove()}
+    e.target.value='';
+    subeVarios(sel,$('estfotos'),true,(k,ok)=>{const[d,s]=nodos[k];d.classList.remove('subiendo');d.classList.toggle('mal',!ok);s.textContent=ok?(FR()?'✓ Envoyée':'✓ Enviada'):(FR()?'Non envoyée':'No se envió')})});
   // Clip: un solo recuadro; lo que eliges se sube y se reproduce ahí (vista previa local, máximo 30 s)
   let nclips=0;
   $('vids').addEventListener('change',e=>{const fs=[...e.target.files].filter(f=>f.type.startsWith('video/'));e.target.value='';const largos=[],buenos=[];let hechos=0;
     fs.forEach(f=>{const url=URL.createObjectURL(f),t=document.createElement('video');t.preload='metadata';t.src=url;
-      t.onloadedmetadata=()=>{hechos++;if(t.duration>30.5){largos.push(f.name);URL.revokeObjectURL(url)}else{nclips++;buenos.push(f);const v=$('clipv');v.src=url;v.play().catch(()=>{});$('clip').classList.add('con');const c=$('cuantos');c.hidden=false;c.textContent=nclips>1?`${nclips} clips · toca para agregar más`:'Tu clip · toca para agregar más'}
-        if(hechos===fs.length)subeVarios(buenos,$('estclips'),false);
+      t.onloadedmetadata=()=>{hechos++;if(t.duration>30.5){largos.push(f.name);URL.revokeObjectURL(url)}else{nclips++;buenos.push(f);const v=$('clipv');v.src=url;v.play().catch(()=>{});$('clip').classList.add('con');const c=$('cuantos');c.hidden=false;c.textContent=API?(FR()?'Envoi de votre vidéo…':'Enviando tu clip…'):(nclips>1?`${nclips} clips · toca para agregar más`:'Tu clip · toca para agregar más')}
+        if(hechos===fs.length&&API&&buenos.length){const cl=$('clip'),v=$('clipv'),bar=$('barra');cl.classList.add('subiendo');bar.style.width='0';
+          subeVarios(buenos,$('estclips'),false,null,k=>bar.style.width=(k*100).toFixed(1)+'%').then(({bien})=>{cl.classList.remove('subiendo');bar.style.width='0';
+            const limpiar=()=>{v.pause();v.removeAttribute('src');v.load();cl.classList.remove('con','listo');$('cuantos').hidden=true};
+            if(bien){v.pause();cl.classList.add('listo');setTimeout(limpiar,2800)}else limpiar()})}
         if(hechos===fs.length)$('avisoclip').textContent=largos.length?(FR()?`${largos.length>1?'Ces vidéos durent':'Cette vidéo dure'} plus de 30 secondes : ${largos.join(', ')}. Raccourcissez-la depuis votre galerie et ajoutez-la à nouveau.`:`${largos.length>1?'Estos clips duran':'Este clip dura'} más de 30 segundos: ${largos.join(', ')}. Recórtalo desde tu galería y vuelve a subirlo.`):''}})});
   // ===== Movimiento con el scroll (a partir de «Nosotros») =====
   const l1=$('l1'),l2=$('l2'),nov=$('nov'),glow=$('glow'),cv=$('petalos'),cx=cv.getContext('2d'),nos=$('nosotros'),hoja=$('hoja');
