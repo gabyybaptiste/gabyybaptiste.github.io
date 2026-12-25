@@ -446,6 +446,8 @@ button.btn[disabled]{opacity:.6;pointer-events:none}
   const tel=()=>FR()&&telFR?telFR:telES;
   const API='https://script.google.com/macros/s/AKfycby5OKQYWZa0atrP4aOfcFBMyUrClE4GwSRt0htDt6nW28e3RWEHaGKk68sNrgv9Lwk0hg/exec'; // URL del servicio de Google (Apps Script) de la cuenta de la boda. Vacío = confirmar por WhatsApp y fotos solo en el teléfono
   if(API)b.classList.add('api');
+  // Identificador al azar de este teléfono: si el invitado cambia su respuesta, la hoja reemplaza la anterior
+  let idTel='';const miId=()=>{if(idTel)return idTel;try{idTel=localStorage.getItem('gyb-id')||''}catch(_){}if(!idTel){idTel=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('gyb-id',idTel)}catch(_){}}return idTel};
   const minombre=()=>($('nombre').value.trim()||(()=>{try{return localStorage.getItem('gyb-nombre')||''}catch(_){return ''}})());
   // Sube archivos a Drive por el servicio: pide una dirección de subida y manda el archivo directo, con avance
   const subeUno=(f,avance)=>new Promise(async res=>{try{
@@ -468,13 +470,13 @@ button.btn[disabled]{opacity:.6;pointer-events:none}
     if(m)t+=FR()?`\n\nMessage : ${m}`:`\n\nMensaje: ${m}`;
     try{localStorage.setItem('gyb-nombre',n)}catch(_){}
     if(API){const bt=$('formrsvp').querySelector('button');bt.disabled=true;
-      try{const j=await (await fetch(API,{method:'POST',body:new URLSearchParams({accion:'rsvp',nombre:n,asiste:asiste()?'si':'no',personas:String(p),mensaje:m,idioma:FR()?'fr':'es'})})).json();if(!j.ok)throw 0;gracias(true)}
+      try{const j=await (await fetch(API,{method:'POST',body:new URLSearchParams({accion:'rsvp',id:miId(),nombre:n,asiste:asiste()?'si':'no',personas:String(p),mensaje:m,idioma:FR()?'fr':'es'})})).json();if(!j.ok)throw 0;gracias(true)}
       catch(_){$('err').innerHTML=(FR()?'Impossible d’envoyer votre réponse. Réessayez ou ':'No se pudo enviar tu respuesta. Intenta de nuevo o ')+`<a href="https://wa.me/${tel()}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${FR()?'confirmez par WhatsApp':'confirma por WhatsApp'}</a>.`}
       finally{bt.disabled=false}return}
     gracias(true)}); /* sin servicio conectado todavía: la respuesta no se guarda (ver servicio/LEEME.md) */
   const gracias=(on,ini)=>{if(on&&!ini){window.lluviaPetalos&&window.lluviaPetalos();$('rsvp').scrollIntoView({behavior:'smooth',block:'center'})}$('rsvp').classList.toggle('listo',on);$('formrsvp').hidden=on;$('rsvpintro').hidden=on;$('gracias').hidden=!on;try{on?localStorage.setItem('gyb-rsvp','1'):localStorage.removeItem('gyb-rsvp')}catch(_){}};
   $('otravez').addEventListener('click',e=>{e.preventDefault();gracias(false);$('nombre').focus()});
-  try{if(new URLSearchParams(location.search).has('prueba')){localStorage.removeItem('gyb-rsvp');localStorage.removeItem('gyb-nombre')} /* ?prueba = empezar de cero, para probar */
+  try{if(new URLSearchParams(location.search).has('prueba')){localStorage.removeItem('gyb-rsvp');localStorage.removeItem('gyb-nombre');localStorage.removeItem('gyb-id')} /* ?prueba = empezar de cero, para probar */
     else if(localStorage.getItem('gyb-rsvp'))gracias(true,true)}catch(_){}
   // Fotos de invitados en formato polaroid (vista previa local)
   const polas0=$('polas').innerHTML;let tanda=0; // galería original, para regresar a ella después de enviar
