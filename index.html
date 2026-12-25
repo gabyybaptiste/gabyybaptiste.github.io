@@ -432,7 +432,7 @@ button.btn[disabled]{opacity:.6;pointer-events:none}
   // Confirmación de asistencia → WhatsApp
   const telES='524421341703',telFR='33650095717'; // WhatsApp del botón de dudas: español → Gaby (+52 442 134 1703); francés → Baptiste (+33 6 50 09 57 17)
   const tel=()=>FR()&&telFR?telFR:telES;
-  const API=''; // URL del servicio de Google (Apps Script) de la cuenta de la boda. Vacío = confirmar por WhatsApp y fotos solo en el teléfono
+  const API='https://script.google.com/macros/s/AKfycby5OKQYWZa0atrP4aOfcFBMyUrClE4GwSRt0htDt6nW28e3RWEHaGKk68sNrgv9Lwk0hg/exec'; // URL del servicio de Google (Apps Script) de la cuenta de la boda. Vacío = confirmar por WhatsApp y fotos solo en el teléfono
   if(API)b.classList.add('api');
   const minombre=()=>($('nombre').value.trim()||(()=>{try{return localStorage.getItem('gyb-nombre')||''}catch(_){return ''}})());
   // Sube archivos a Drive por el servicio: pide una dirección de subida y manda el archivo directo, con avance
